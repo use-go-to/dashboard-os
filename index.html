@@ -1,1120 +1,1049 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Dashboard OS - Premium</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #f4efe9;
-            --card-bg: rgba(255, 255, 255, 0.65);
-            --bordeaux: #6f1d32;
-            --bordeaux-light: #e6d3d7;
-            --text-dark: #1a1a1a;
-            --text-gray: rgba(0,0,0,0.45);
-            --olive: #4a5147;
-            --white: #ffffff;
-            --radius: 2.5vmin;
-            --sheet-radius: 20px;
-            --font-main: 'Inter', sans-serif;
-            --apple-ease: cubic-bezier(0.32, 0.72, 0, 1);
-            --spring: cubic-bezier(0.22, 1, 0.36, 1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f4efe9">
+<title>Dashboard OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   DASHBOARD OS — design system
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+    --bg:#f4efe9;
+    --card:rgba(255,255,255,.58);
+    --card-strong:rgba(255,255,255,.78);
+    --stroke:rgba(255,255,255,.65);
+    --bordeaux:#6f1d32;
+    --bordeaux-deep:#4a0f1f;
+    --bordeaux-soft:#e6d3d7;
+    --olive:#4a5147;
+    --olive-soft:#a3b899;
+    --ink:#1a1a1a;
+    --ink-2:rgba(0,0,0,.48);
+    --ink-3:rgba(0,0,0,.32);
+    --gold:#c9a86a;
+    --radius:2.4vmin;
+    --spring:cubic-bezier(.22,1,.36,1);
+    --apple:cubic-bezier(.32,.72,0,1);
+    --shadow-s:0 2px 6px rgba(30,20,20,.04),0 10px 30px rgba(30,20,20,.05);
+    --shadow-m:0 4px 18px rgba(30,20,20,.08),0 22px 50px rgba(30,20,20,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-feature-settings:"kern" 1}
+html,body{width:100vw;height:100vh;height:100dvh;overflow:hidden;position:fixed;background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: var(--font-main);
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-        }
+/* ── FOND ORGANIQUE ANIMÉ ─────────────────────────────────────── */
+.bg-stage{position:fixed;inset:-12vmax;z-index:0;overflow:hidden;
+    filter:blur(64px) saturate(1.12);will-change:transform}
+.blob{position:absolute;will-change:transform,border-radius;opacity:.9}
+.b1{width:62vmax;height:62vmax;top:-22vmax;right:-18vmax;
+    background:radial-gradient(circle at 35% 35%,#8a2a44 0%,var(--bordeaux) 55%,var(--bordeaux-deep) 100%);
+    animation:drift1 42s ease-in-out infinite alternate,morph1 28s ease-in-out infinite alternate}
+.b2{width:56vmax;height:56vmax;bottom:-26vmax;right:-12vmax;
+    background:radial-gradient(circle at 60% 40%,#5c655a 0%,var(--olive) 60%,#333a31 100%);
+    animation:drift2 48s ease-in-out infinite alternate,morph2 32s ease-in-out infinite alternate}
+.b3{width:44vmax;height:44vmax;bottom:-18vmax;left:-14vmax;
+    background:radial-gradient(circle at 40% 60%,#efe6da 0%,#dccfbe 70%);
+    opacity:.75;animation:drift3 38s ease-in-out infinite alternate,morph3 24s ease-in-out infinite alternate}
+.b4{width:30vmax;height:30vmax;top:-8vmax;left:22vmax;
+    background:radial-gradient(circle at 50% 50%,rgba(201,168,106,.85) 0%,rgba(201,168,106,0) 72%);
+    opacity:.5;animation:drift4 34s ease-in-out infinite alternate,morph1 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(-9vmax,7vmax) rotate(28deg) scale(1.14)}}
+@keyframes drift2{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(-7vmax,-8vmax) rotate(-22deg) scale(1.1)}}
+@keyframes drift3{0%{transform:translate(0,0) scale(1)}100%{transform:translate(9vmax,-5vmax) scale(1.18)}}
+@keyframes drift4{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-6vmax,9vmax) scale(1.25)}}
+@keyframes morph1{0%{border-radius:42% 58% 63% 37%/45% 42% 58% 55%}50%{border-radius:58% 42% 40% 60%/55% 60% 40% 45%}100%{border-radius:38% 62% 55% 45%/60% 38% 62% 40%}}
+@keyframes morph2{0%{border-radius:60% 40% 35% 65%/55% 65% 35% 45%}50%{border-radius:40% 60% 65% 35%/45% 35% 65% 55%}100%{border-radius:55% 45% 50% 50%/40% 55% 45% 60%}}
+@keyframes morph3{0%{border-radius:50% 50% 45% 55%/55% 45% 55% 45%}100%{border-radius:45% 55% 60% 40%/45% 60% 40% 55%}}
 
-        html {
-            text-rendering: optimizeLegibility;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            font-feature-settings: "kern" 1;
-        }
+/* grain + vignette */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 120% at 50% 45%,transparent 62%,rgba(60,35,35,.10) 100%)}
 
-        /* VERROUILLAGE TOTAL DU SCROLL */
-        html, body {
-            width: 100vw;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            background-color: var(--bg-color);
-            position: fixed;
-        }
+/* ── BARRE DE STATUT (façon OS) ───────────────────────────────── */
+.statusbar{position:fixed;top:0;left:0;right:0;z-index:60;height:calc(20px + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) 18px 0;display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;font-weight:600;letter-spacing:.04em;color:rgba(26,26,26,.75);pointer-events:none}
+.statusbar .os-tag{display:flex;align-items:center;gap:6px}
+.statusbar .os-dot{width:6px;height:6px;border-radius:50%;background:var(--bordeaux);box-shadow:0 0 8px rgba(111,29,50,.6);animation:pulse-dot 3s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.75);opacity:.6}}
+.statusbar .sb-icons{display:flex;align-items:center;gap:9px}
+.sb-batt{width:22px;height:11px;border:1.5px solid rgba(26,26,26,.55);border-radius:3.5px;position:relative;padding:1.5px}
+.sb-batt::after{content:'';position:absolute;right:-4px;top:2.5px;width:2px;height:4px;border-radius:0 2px 2px 0;background:rgba(26,26,26,.55)}
+.sb-batt i{display:block;height:100%;width:78%;border-radius:1.5px;background:var(--olive);transition:width 1s var(--apple)}
+.sb-wifi,.sb-sig{display:flex;align-items:flex-end;gap:1.5px}
+.sb-wifi i,.sb-sig i{width:3px;border-radius:1px;background:rgba(26,26,26,.6)}
+.sb-sig i:nth-child(1){height:4px}.sb-sig i:nth-child(2){height:6px}.sb-sig i:nth-child(3){height:8px}.sb-sig i:nth-child(4){height:10px;opacity:.35}
+.sb-wifi i:nth-child(1){height:4px;opacity:.4}.sb-wifi i:nth-child(2){height:6px;opacity:.65}.sb-wifi i:nth-child(3){height:8px}
 
-        /* BACKGROUND SHAPES */
-        .bg-shape { position: absolute; z-index: -1; border-radius: 50%; }
-        .bg-shape-1 { width: 90vmin; height: 90vmin; background: var(--bordeaux); top: -35vmin; right: -15vmin; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; opacity: 0.95; }
-        .bg-shape-2 { width: 70vmin; height: 70vmin; background: var(--olive); bottom: -30vmin; right: -10vmin; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; opacity: 0.9; }
-        .bg-shape-3 { width: 50vmin; height: 50vmin; background: #e0d7cd; bottom: -20vmin; left: -10vmin; border-radius: 50%; opacity: 0.5; }
+/* ── DASHBOARD ────────────────────────────────────────────────── */
+.dashboard{position:relative;z-index:10;width:100%;height:100%;display:flex;flex-direction:column;
+    padding:calc(24px + env(safe-area-inset-top)) 3vmin 2vmin;transition:transform .5s var(--apple),filter .5s var(--apple),opacity .5s var(--apple);transform-origin:center}
+body.sheet-open .dashboard{transform:scale(.92);filter:blur(15px);opacity:.35;pointer-events:none}
 
-        /* DASHBOARD PRINCIPAL */
-        .dashboard {
-            width: 100%; height: 100%;
-            display: flex; flex-direction: column;
-            padding: 2vmin 3vmin;
-            position: relative; z-index: 10;
-            transition: transform 0.5s var(--apple-ease), filter 0.5s var(--apple-ease), opacity 0.5s var(--apple-ease);
-            transform-origin: center center;
-        }
+/* EN-TÊTE */
+.header{display:flex;justify-content:space-between;align-items:center;gap:3vmin;flex:0 0 auto;padding:1vmin 2vmin 2.4vmin}
+.header-left{display:flex;align-items:center;gap:3vmin;min-width:0}
+.clock-wrap{position:relative}
+.time{font-size:8.4vmin;font-weight:700;letter-spacing:-.03em;line-height:.95;font-variant-numeric:tabular-nums}
+.time .colon{animation:blink 2s ease-in-out infinite;color:var(--bordeaux)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.time-sub{display:flex;align-items:center;gap:1.2vmin;margin-top:.6vmin}
+.live-dot{width:1.4vmin;height:1.4vmin;border-radius:50%;background:var(--olive-soft);box-shadow:0 0 1.2vmin var(--olive-soft);animation:pulse-dot 2.6s ease-in-out infinite}
+.time-note{font-size:1.7vmin;color:var(--ink-2);font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.date-container{display:flex;flex-direction:column;border-left:.3vmin solid var(--bordeaux-soft);padding-left:3vmin}
+.date{font-size:3vmin;font-weight:600}
+.greeting{font-size:2vmin;color:var(--ink-2);margin-top:.5vmin;font-weight:500}
 
-        body.sheet-open .dashboard {
-            transform: scale(0.92);
-            filter: blur(15px);
-            opacity: 0.4;
-            pointer-events: none;
-            transition: transform 0.52s var(--spring), filter 0.48s ease 0.05s, opacity 0.48s ease;
-        }
+/* météo */
+.weather{display:flex;align-items:center;gap:2.2vmin;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    padding:1.4vmin 3vmin;border-radius:100px;border:1px solid var(--stroke);box-shadow:var(--shadow-s);flex-shrink:1;min-width:0}
+.wx-icon{position:relative;width:5.6vmin;height:5.6vmin;flex-shrink:0}
+.wx-sun{position:absolute;inset:.6vmin;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8c87a,var(--gold));
+    box-shadow:0 0 2.4vmin rgba(201,168,106,.55)}
+.wx-rays{position:absolute;inset:0;animation:spin 24s linear infinite}
+.wx-rays i{position:absolute;left:50%;top:50%;width:.5vmin;height:1.4vmin;border-radius:1vmin;background:var(--gold);opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wx-cloud{position:absolute;right:-.4vmin;bottom:.2vmin;width:3.8vmin;height:2.2vmin;border-radius:2vmin;
+    background:#fff;box-shadow:-1vmin .5vmin 0 -.2vmin #fff,0 .3vmin .8vmin rgba(0,0,0,.08);animation:cloud-drift 7s ease-in-out infinite alternate}
+@keyframes cloud-drift{from{transform:translateX(0)}to{transform:translateX(-.7vmin)}}
+.weather-info{display:flex;flex-direction:column;min-width:0}
+.weather-temp{font-size:3.1vmin;font-weight:700;font-variant-numeric:tabular-nums}
+.weather-desc{font-size:1.8vmin;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weather-hl{display:flex;flex-direction:column;gap:.4vmin;font-size:1.9vmin;color:var(--ink-2);margin-left:2vmin;flex-shrink:0;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.weather-hl{display:none}}
 
-        /* EN-TÊTE */
-        .header {
-            display: flex; justify-content: space-between; align-items: center;
-            height: 15vh; flex-shrink: 0; padding: 0 2vmin;
-        }
-        .header-left { display: flex; align-items: center; gap: 3vmin; }
-        .time { font-size: 8vmin; font-weight: 700; color: var(--text-dark); letter-spacing: -0.2vmin; line-height: 1; }
-        .date-container { display: flex; flex-direction: column; border-left: 0.3vmin solid var(--bordeaux-light); padding-left: 3vmin; }
-        .date { font-size: 3vmin; font-weight: 600; color: var(--text-dark); }
-        .greeting { font-size: 2vmin; color: var(--text-gray); letter-spacing: 0.1vmin; margin-top: 0.5vmin; }
-        
-        .weather { 
-            display: flex; align-items: center; gap: 2vmin; 
-            background: rgba(255, 255, 255, 0.4); 
-            backdrop-filter: blur(10px);
-            padding: 1.5vmin 3vmin; 
-            border-radius: 100px;
-            border: 1px solid rgba(255,255,255,0.2);
-            min-width: 0;
-            flex-shrink: 1;
-        }
-        .weather-icon svg { width: 5vmin; height: 5vmin; stroke: var(--bordeaux); fill: none; stroke-width: 2; }
-        .weather-info { display: flex; flex-direction: column; min-width: 0; }
-        .weather-temp { font-size: 3vmin; font-weight: 600; color: var(--text-dark); }
-        .weather-desc { font-size: 1.8vmin; color: var(--text-gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .weather-high-low { display: flex; flex-direction: column; gap: 0.5vmin; font-size: 2vmin; color: var(--text-gray); margin-left: 2vmin; flex-shrink: 0; }
-        @media (max-width: 480px) { .weather-high-low { display: none; } }
+/* GRILLE — remplit tout l'espace, aucun vide */
+.grid-container{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:2.6vmin;min-height:0;overflow:hidden}
+.column{display:flex;flex-direction:column;gap:2.6vmin;height:100%;min-height:0;min-width:0}
+.column:first-child>.card{flex:1;min-height:0}
+.column:nth-child(2)>.card:first-child{flex:1.35;min-height:0}
+.column:nth-child(2)>.cyber-card{flex:0 0 30%;min-height:0}
 
-        /* GRILLE DES WIDGETS */
-        .grid-container {
-            flex: 1; display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-            gap: 3vmin;
-            min-height: 0;
-            overflow: hidden;
-        }
+/* CARTES */
+.card{background:var(--card);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    border-radius:var(--radius);padding:2.6vmin 3vmin;border:1px solid var(--stroke);box-shadow:var(--shadow-s);
+    display:flex;flex-direction:column;position:relative;overflow:hidden;cursor:pointer;min-height:0;
+    transition:transform .3s var(--spring),box-shadow .3s var(--spring)}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s ease;
+    background:radial-gradient(140% 90% at 50% -20%,rgba(255,255,255,.75),transparent 55%)}
+@media (hover:hover){
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-m)}
+    .card:hover::before{opacity:1}
+}
+.card:active{transform:scale(.972);transition:transform .12s var(--apple)}
+.card>*{position:relative;z-index:1}
 
-        .column { display: flex; flex-direction: column; gap: 3vmin; height: 100%; min-height: 0; min-width: 0; }
-        .column:first-child > .card { flex: 1; min-height: 0; }
-        .column:nth-child(2) > .card:first-child { flex: 1; min-height: 0; }
-        .column:nth-child(2) > .cyber-card { flex: 0 0 29%; min-height: 0; }
+/* entrée en scène */
+.rise{opacity:0;animation:rise .9s var(--spring) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-        /* CARTES */
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-radius: var(--radius);
-            padding: 3vmin;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            display: flex; flex-direction: column;
-            cursor: pointer;
-            transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring);
-            position: relative;
-            overflow: hidden;
-        }
-        @media (hover: hover) {
-            .card:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 4px 16px rgba(0,0,0,0.07), 0 16px 40px rgba(0,0,0,0.06);
-            }
-        }
-        .card:active { transform: scale(0.97); transition: transform 0.12s var(--apple-ease), box-shadow 0.12s var(--apple-ease); }
+.card-header{display:flex;justify-content:space-between;align-items:center;gap:2vmin;margin-bottom:1.6vmin;flex:0 0 auto}
+.card-title{display:flex;align-items:center;gap:1.6vmin;min-width:0;font-size:2.4vmin;font-weight:650}
+.card-title .ct-ico{width:4.4vmin;height:4.4vmin;border-radius:1.3vmin;display:flex;align-items:center;justify-content:center;flex-shrink:0;backdrop-filter:blur(8px)}
+.ct-ico svg{width:55%;height:55%}
+.ico-bdx{background:rgba(111,29,50,.12)}.ico-bdx svg{fill:var(--bordeaux)}
+.ico-olv{background:rgba(74,81,71,.13)}.ico-olv svg{fill:var(--olive)}
+.card-link{flex-shrink:0;font-size:1.8vmin;color:var(--ink-2);font-weight:550;white-space:nowrap;display:flex;align-items:center;gap:.6vmin;transition:gap .3s var(--spring),color .3s ease}
+@media (hover:hover){.card:hover .card-link{gap:1.4vmin;color:var(--bordeaux)}}
 
-        .card-header { display: flex; justify-content: space-between; align-items: center; gap: 2vmin; margin-bottom: 2vmin; flex-shrink: 0; }
-        .card-title { display: flex; align-items: center; gap: 1.5vmin; min-width: 0; font-size: 2.5vmin; font-weight: 600; color: var(--text-dark); }
-        .card-title svg { width: 3vmin; height: 3vmin; fill: var(--bordeaux); }
-        .card-link { flex-shrink: 0; font-size: 1.8vmin; color: var(--text-gray); font-weight: 500; white-space: nowrap; }
+/* PRONOTE */
+.pronote-content{display:flex;justify-content:space-between;align-items:center;gap:3vmin;flex:1;min-height:0}
+.pronote-left{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.pronote-label{font-size:1.9vmin;color:var(--ink-2);font-weight:550;margin-bottom:.8vmin}
+.pronote-score-row{display:flex;align-items:baseline;gap:1vmin}
+.pronote-score{font-size:9.6vmin;font-weight:750;line-height:1;letter-spacing:-.04em;color:var(--bordeaux);font-variant-numeric:tabular-nums}
+.pronote-total{font-size:3vmin;color:var(--ink-2);font-weight:550}
+.progress-bar{width:32vmin;height:1.3vmin;background:rgba(0,0,0,.07);border-radius:1vmin;margin-top:1.8vmin;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--bordeaux-deep),var(--bordeaux) 60%,#a03a55);transition:width 1.6s var(--spring) .5s;position:relative}
+.progress-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:220% 100%;animation:sheen 3.4s ease-in-out infinite}
+@keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+.chart-container{position:relative;width:30vmin;height:15vmin;flex-shrink:0}
+.chart-svg{width:100%;height:100%;overflow:visible}
+.chart-area{opacity:0;transition:opacity 1.2s ease 1s}
+.chart-line{stroke-dasharray:1;stroke-dashoffset:1}
+.chart-dot{opacity:0;transition:opacity .5s ease}
+.chart-dot.on{opacity:1}
+.chart-tooltip{position:absolute;top:-.6vmin;left:24vmin;background:var(--bordeaux);color:#fff;padding:.5vmin 1.6vmin;border-radius:1.2vmin;font-size:1.5vmin;font-weight:650;box-shadow:0 1vmin 2.4vmin rgba(111,29,50,.32);opacity:0;transform:translateY(6px);transition:opacity .6s ease 1.5s,transform .6s var(--spring) 1.5s}
+.chart-tooltip.on{opacity:1;transform:translateY(0)}
+.chart-tooltip::after{content:'';position:absolute;bottom:-.55vmin;left:50%;transform:translateX(-50%);border-width:.6vmin .6vmin 0;border-style:solid;border-color:var(--bordeaux) transparent transparent}
+.pronote-stats{display:flex;justify-content:space-between;gap:2vmin;margin-top:auto;padding-top:1.8vmin;border-top:1px solid rgba(0,0,0,.06);flex:0 0 auto}
+.stat{display:flex;flex-direction:column;gap:.4vmin;min-width:0}
+.stat-label{font-size:1.7vmin;color:var(--ink-2);font-weight:500;white-space:nowrap}
+.stat-value{font-size:2.5vmin;font-weight:650;font-variant-numeric:tabular-nums}
+.stat-value.up{color:var(--olive)}
 
-        /* Pronote */
-        .pronote-content { display: flex; justify-content: space-between; align-items: center; flex: 1; min-height: 0; }
-        .pronote-left { display: flex; flex-direction: column; justify-content: center; }
-        .pronote-score { font-size: 10vmin; font-weight: 700; color: var(--bordeaux); line-height: 1; }
-        .pronote-total { font-size: 3vmin; color: var(--text-gray); font-weight: 500; }
-        .pronote-label { font-size: 2vmin; color: var(--text-dark); font-weight: 500; margin-bottom: 1vmin; }
-        .progress-bar { width: 30vmin; height: 1.2vmin; background: #e0e0e0; border-radius: 0.6vmin; margin-top: 1.5vmin; }
-        .progress-fill { width: 89%; height: 100%; background: var(--bordeaux); border-radius: 0.6vmin; }
-        
-        .pronote-stats { display: flex; justify-content: space-between; gap: 2vmin; margin-top: auto; padding-top: 2vmin; border-top: 1px solid rgba(0,0,0,0.05); }
-        .stat { display: flex; flex-direction: column; gap: 0.5vmin; }
-        .stat-label { font-size: 1.8vmin; color: var(--text-gray); font-weight: 500; }
-        .stat-value { font-size: 2.5vmin; font-weight: 600; color: var(--text-dark); }
+/* EDT */
+.schedule-list{display:flex;flex-direction:column;justify-content:space-between;gap:1.4vmin;flex:1;min-height:0}
+.schedule-item{display:flex;align-items:center;gap:2vmin;min-height:0;flex:1}
+.schedule-time{font-size:2.1vmin;font-weight:650;width:7.6vmin;flex-shrink:0;font-variant-numeric:tabular-nums}
+.schedule-line{width:.8vmin;height:4.6vmin;border-radius:.5vmin;background:var(--bordeaux);flex-shrink:0}
+.schedule-item:nth-child(even) .schedule-line{background:var(--olive)}
+.schedule-details{display:flex;flex-direction:column;gap:.3vmin;min-width:0}
+.schedule-subject{font-size:2.15vmin;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.schedule-room{font-size:1.75vmin;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.schedule-state{margin-left:auto;flex-shrink:0;font-size:1.55vmin;font-weight:650;padding:.5vmin 1.5vmin;border-radius:10vmin;background:rgba(163,184,153,.22);color:var(--olive)}
+.schedule-state.next{background:rgba(111,29,50,.1);color:var(--bordeaux)}
+.schedule-state.done{background:rgba(0,0,0,.05);color:var(--ink-3);text-decoration:line-through}
 
-        .chart-container { position: relative; width: 28vmin; height: 15vmin; flex-shrink: 0; }
-        .chart-svg { width: 100%; height: 100%; overflow: visible; }
-        .chart-tooltip { position: absolute; top: 1vmin; left: 25vmin; background: var(--bordeaux); color: white; padding: 0.5vmin 1.5vmin; border-radius: 1vmin; font-size: 1.5vmin; font-weight: 600; box-shadow: 0 1vmin 2vmin rgba(111, 29, 50, 0.3); }
-        .chart-tooltip::after { content: ''; position: absolute; bottom: -0.5vmin; left: 50%; transform: translateX(-50%); border-width: 0.6vmin 0.6vmin 0; border-style: solid; border-color: var(--bordeaux) transparent transparent transparent; }
+/* ACTUS */
+.news-content{display:flex;gap:2.6vmin;align-items:center;flex:1;min-height:0}
+.news-image{width:19vmin;height:100%;min-height:11vmin;border-radius:1.8vmin;flex-shrink:0;position:relative;overflow:hidden;
+    background:linear-gradient(140deg,var(--bordeaux) 0%,var(--bordeaux-deep) 100%);display:flex;align-items:center;justify-content:center}
+.news-image::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.14),transparent 30%);animation:spin 14s linear infinite}
+.news-image svg{width:58%;height:58%;fill:rgba(255,255,255,.22);position:relative}
+.news-text{display:flex;flex-direction:column;gap:.9vmin;min-width:0;justify-content:center}
+.news-kicker{display:flex;align-items:center;gap:1vmin}
+.news-tag{font-size:1.5vmin;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--bordeaux)}
+.news-tag::before{content:'';display:inline-block;width:1.2vmin;height:1.2vmin;border-radius:50%;background:var(--bordeaux);margin-right:1vmin;vertical-align:middle}
+.news-title{font-size:2.3vmin;font-weight:650;line-height:1.3}
+.news-desc{font-size:1.8vmin;color:var(--ink-2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-meta{display:flex;align-items:center;gap:1.2vmin;font-size:1.6vmin;color:var(--ink-2);margin-top:.4vmin}
+.news-dot{width:1.1vmin;height:1.1vmin;background:var(--bordeaux);border-radius:50%;animation:pulse-dot 2.4s ease-in-out infinite}
+.news-briefs{display:grid;grid-template-columns:1fr 1fr;gap:1.4vmin;margin-top:auto;padding-top:1.6vmin;border-top:1px solid rgba(0,0,0,.06);flex:0 0 auto}
+.news-brief{min-width:0;padding:1.2vmin 1.6vmin;border-radius:1.4vmin;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.55);transition:transform .3s var(--spring),background .3s ease}
+@media (hover:hover){.news-brief:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}}
+.news-brief-label{display:block;margin-bottom:.4vmin;color:var(--bordeaux);font-size:clamp(10px,1.4vmin,13px);font-weight:750;text-transform:uppercase;letter-spacing:.06em}
+.news-brief-title{color:var(--ink);font-size:clamp(12px,1.7vmin,16px);font-weight:600;line-height:1.25}
 
-        /* EDT */
-        .schedule-list { display: flex; flex-direction: column; gap: 2.5vmin; justify-content: space-between; flex: 1; }
-        .schedule-item { display: flex; align-items: flex-start; gap: 2vmin; }
-        .schedule-time { font-size: 2.2vmin; font-weight: 600; width: 8vmin; padding-top: 0.2vmin; color: var(--text-dark); }
-        .schedule-line { width: 0.8vmin; height: 5vmin; background: var(--bordeaux); border-radius: 0.4vmin; }
-        .schedule-details { display: flex; flex-direction: column; gap: 0.5vmin; }
-        .schedule-subject { font-size: 2.2vmin; font-weight: 600; color: var(--text-dark); }
-        .schedule-room { font-size: 1.8vmin; color: var(--text-gray); }
+/* CYBER */
+.cyber-card{background:linear-gradient(135deg,#525a4e 0%,var(--olive) 55%,#3a4138 100%);color:#fff;border:none;cursor:pointer;
+    border-radius:var(--radius);padding:2.4vmin 3vmin;display:flex;flex-direction:column;justify-content:space-between;gap:1.4vmin;
+    box-shadow:0 1.6vmin 3.4vmin rgba(74,81,71,.28),inset 0 1px 0 rgba(255,255,255,.14);position:relative;overflow:hidden;
+    transition:transform .3s var(--spring),box-shadow .3s var(--spring)}
+.cyber-card::before{content:'';position:absolute;width:24vmin;height:24vmin;border-radius:50%;right:-8vmin;top:-10vmin;
+    background:radial-gradient(circle,rgba(255,255,255,.1),transparent 65%);animation:cyber-glow 9s ease-in-out infinite alternate}
+@keyframes cyber-glow{from{transform:translate(0,0) scale(1)}to{transform:translate(-5vmin,3vmin) scale(1.25)}}
+@media (hover:hover){.cyber-card:hover{transform:translateY(-3px);box-shadow:0 2.2vmin 4.6vmin rgba(74,81,71,.34),inset 0 1px 0 rgba(255,255,255,.18)}}
+.cyber-card:active{transform:scale(.972)}
+.cyber-card>*{position:relative;z-index:1}
+.cyber-card-top{display:flex;align-items:center;justify-content:space-between;gap:2vmin;min-width:0}
+.cyber-left{display:flex;align-items:center;gap:2vmin;min-width:0}
+.cyber-icon{width:5vmin;height:5vmin;flex-shrink:0;filter:drop-shadow(0 .4vmin 1vmin rgba(0,0,0,.25))}
+.cyber-text h3{font-size:2.3vmin;font-weight:650;margin-bottom:.4vmin}
+.cyber-text p{font-size:1.6vmin;color:rgba(255,255,255,.82)}
+.cyber-badge{flex-shrink:0;background:rgba(255,255,255,.13);padding:.8vmin 1.7vmin;border-radius:100px;display:flex;align-items:center;gap:1vmin;
+    font-size:1.5vmin;font-weight:650;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)}
+.cyber-badge-dot{width:1.2vmin;height:1.2vmin;background:var(--olive-soft);border-radius:50%;box-shadow:0 0 1.2vmin var(--olive-soft);animation:pulse-dot 2.2s ease-in-out infinite}
+.cyber-card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1vmin;padding-top:1.3vmin;border-top:1px solid rgba(255,255,255,.15)}
+.cyber-card-stat{display:flex;flex-direction:column;gap:.3vmin}
+.cyber-card-stat strong{font-size:2vmin;font-weight:700;font-variant-numeric:tabular-nums}
+.cyber-card-stat span{color:rgba(255,255,255,.78);font-size:clamp(10px,1.35vmin,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-        /* News */
-        .news-content { display: flex; gap: 3vmin; align-items: center; flex: 1; min-height: 0; }
-        .news-image { width: 18vmin; height: 12vmin; border-radius: 2vmin; background: var(--bordeaux); display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
-        .news-image svg { width: 70%; height: 70%; fill: rgba(255,255,255,0.2); }
-        .news-text { display: flex; flex-direction: column; gap: 1vmin; }
-        .news-title { font-size: 2.2vmin; font-weight: 600; color: var(--text-dark); line-height: 1.3; }
-        .news-desc { font-size: 1.8vmin; color: var(--text-gray); line-height: 1.4; }
-        .news-meta { display: flex; align-items: center; gap: 1vmin; font-size: 1.6vmin; color: var(--text-gray); margin-top: 0.5vmin; }
-        .news-dot { width: 1.2vmin; height: 1.2vmin; background: var(--bordeaux); border-radius: 50%; }
-        .news-briefs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vmin; margin-top: auto; padding-top: 1.5vmin; border-top: 1px solid rgba(0,0,0,0.06); }
-        .news-brief { min-width: 0; padding: 1vmin 1.5vmin; border-radius: 1vmin; background: rgba(255,255,255,0.48); }
-        .news-brief-label { display: block; margin-bottom: 0.4vmin; color: var(--bordeaux); font-size: clamp(11px, 1.4vmin, 14px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
-        .news-brief-title { color: var(--text-dark); font-size: clamp(13px, 1.7vmin, 16px); font-weight: 600; line-height: 1.25; }
+/* ── BOTTOM SHEET ─────────────────────────────────────────────── */
+.bottom-sheet{position:fixed;top:0;left:0;width:100vw;height:100dvh;background:var(--bg);z-index:100;
+    transform:translateY(100%);transition:transform .5s var(--apple),border-radius .5s var(--apple);
+    display:flex;flex-direction:column;border-radius:20px;box-shadow:0 -1px 0 rgba(0,0,0,.06),0 -1vmin 4vmin rgba(0,0,0,.1);
+    touch-action:none;will-change:transform}
+.sheet-handle-container{width:100%;height:44px;display:flex;justify-content:center;align-items:center;flex-shrink:0;z-index:105;cursor:grab}
+.sheet-handle{width:38px;height:4.5px;background:rgba(80,80,80,.24);border-radius:4px;transition:background .2s ease,transform .2s ease}
+.sheet-handle-container:active .sheet-handle{background:rgba(80,80,80,.5);transform:scaleX(.85)}
+.sheet-pagination{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 0 max(16px,env(safe-area-inset-bottom));flex-shrink:0}
+.sheet-page-indicator{width:6px;height:6px;border-radius:6px;background:rgba(80,80,80,.2);transition:width .4s var(--apple),background-color .4s ease}
+.sheet-page-indicator.active{width:22px;background:var(--bordeaux)}
+.sheet-slides-wrapper{flex:1;overflow:hidden;width:100%;position:relative;touch-action:none;user-select:none}
+.sheet-slides-track{display:flex;width:400%;height:100%;transition:transform .52s var(--spring);will-change:transform}
+.sheet-slide{flex:0 0 25%;width:25%;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.slide-inner{flex:1;overflow-y:auto;overflow-x:hidden;width:100%;padding:1vmin clamp(24px,8vmin,100px) 2vmin;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.slide-inner::-webkit-scrollbar{display:none}
 
-        /* Cyber */
-        .cyber-card { background: var(--olive); color: white; border: none; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 1.5vmin; padding: 2.5vmin 3vmin; margin-top: 0; box-shadow: 0 2vmin 4vmin rgba(74, 81, 71, 0.2); }
-        .cyber-card-top { display: flex; align-items: center; justify-content: space-between; gap: 2vmin; min-width: 0; }
-        .cyber-left { display: flex; align-items: center; gap: 2vmin; }
-        .cyber-icon { width: 5vmin; height: 5vmin; flex-shrink: 0; }
-        .cyber-text h3 { font-size: 2.2vmin; font-weight: 500; margin-bottom: 0.5vmin; }
-        .cyber-text p { font-size: 1.6vmin; color: rgba(255, 255, 255, 0.88); }
-        .cyber-badge { flex-shrink: 0; background: rgba(255, 255, 255, 0.1); padding: 0.8vmin 1.5vmin; border-radius: 100px; display: flex; align-items: center; gap: 1vmin; font-size: 1.5vmin; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
-        .cyber-badge-dot { width: 1.2vmin; height: 1.2vmin; background: #a3b899; border-radius: 50%; box-shadow: 0 0 1vmin #a3b899; }
-        .cyber-card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1vmin; padding-top: 1.2vmin; border-top: 1px solid rgba(255,255,255,0.14); }
-        .cyber-card-stat { display: flex; flex-direction: column; gap: 0.3vmin; }
-        .cyber-card-stat strong { font-size: 1.8vmin; font-weight: 600; }
-        .cyber-card-stat span { color: rgba(255,255,255,0.88); font-size: clamp(11px, 1.35vmin, 14px); }
+/* contenu riche */
+.sheet-title{font-size:clamp(26px,5.6vmin,50px);font-weight:800;color:var(--bordeaux);letter-spacing:-.03em}
+.detail-period,.panel-caption{color:var(--ink-2);font-size:clamp(12px,1.6vmin,15px);font-weight:500}
+.sheet-subtitle{font-size:clamp(15px,2vmin,21px);font-weight:700;margin:0}
+#slide-0 .slide-inner,#slide-1 .slide-inner,#slide-2 .slide-inner,#slide-3 .slide-inner{display:flex;flex-direction:column;gap:1.6vmin}
+#slide-0 .sheet-title,#slide-2 .sheet-title,#slide-3 .sheet-title,#slide-1 .sheet-title{display:flex;justify-content:space-between;align-items:baseline;gap:2vmin;margin-bottom:0}
+.pronote-large-header{display:flex;justify-content:space-between;align-items:center;gap:2vmin;padding:1.6vmin 2.2vmin;margin:0;
+    background:var(--card-strong);border:1px solid var(--stroke);border-radius:1.8vmin;box-shadow:var(--shadow-s);flex-shrink:0}
+.pronote-large-score{font-size:clamp(36px,7.6vmin,72px);font-weight:800;color:var(--bordeaux);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pronote-large-score span{font-size:clamp(15px,2.6vmin,24px);color:var(--ink-2);font-weight:600}
+.plh-label{font-size:clamp(10px,1.6vmin,14px);color:var(--ink-2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6vmin}
+.plh-delta{text-align:right}
+.plh-delta strong{display:block;font-size:clamp(14px,2.2vmin,20px);font-weight:750;color:var(--olive)}
+.plh-delta span{font-size:clamp(11px,1.6vmin,14px);color:var(--ink-2)}
+.grade-dashboard{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.8fr);gap:2vmin;flex:1;min-height:0}
+.grade-panel,.schedule-side-card,.security-panel,.news-side-card{min-width:0;background:var(--card-strong);border:1px solid var(--stroke);border-radius:1.8vmin;padding:2vmin;box-shadow:var(--shadow-s)}
+.grade-table-panel{display:flex;flex-direction:column;min-height:0}
+.grade-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:1vmin;margin-bottom:1.2vmin}
+.grade-panel-heading h3,.news-side-title,.schedule-side-card h3,.security-panel h3{color:var(--ink);font-size:clamp(14px,2vmin,20px);font-weight:750}
+.grades-table{width:100%;border-collapse:collapse;background:#fff;border-radius:1.6vmin;overflow:hidden;box-shadow:0 .8vmin 2.4vmin rgba(0,0,0,.04);flex:1}
+.grades-table th{background:#f8f6f4;padding:1.2vmin 1.6vmin;text-align:left;font-size:clamp(11px,1.5vmin,14px);color:var(--ink-2);font-weight:650}
+.grades-table td{padding:1vmin 1.6vmin;border-bottom:1px solid #eee;font-size:clamp(12px,1.7vmin,16px)}
+.grades-table tr:last-child td{border-bottom:none}
+.grades-table tbody tr{transition:background .2s ease}
+@media (hover:hover){.grades-table tbody tr:hover{background:rgba(111,29,50,.04)}}
+.note-badge{background:var(--bordeaux-soft);color:var(--bordeaux);padding:.4vmin 1.5vmin;border-radius:2vmin;font-weight:700;font-size:clamp(12px,1.6vmin,15px)}
+.grade-aside{display:flex;flex-direction:column;gap:1.6vmin;min-height:0}
+.grade-aside .grade-panel{display:flex;flex:1;flex-direction:column;justify-content:space-between;min-height:0}
+.grade-upcoming{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:.6vmin}
+.grade-upcoming-item{display:grid;grid-template-columns:5.5em 1fr;gap:1vmin;align-items:center;padding:.8vmin 0;border-top:1px solid rgba(0,0,0,.06);font-size:clamp(11px,1.5vmin,15px)}
+.grade-upcoming-item:first-child{border-top:none}
+.grade-upcoming-date{color:var(--bordeaux);font-weight:750}
+.grade-subject-progress{display:flex;flex-direction:column;gap:.9vmin;margin-top:1vmin}
+.grade-progress-row{display:grid;grid-template-columns:7em 1fr 2.5em;gap:.9vmin;align-items:center;font-size:clamp(11px,1.35vmin,14px);color:var(--ink-2)}
+.grade-progress-track{height:5px;background:#eae6e3;border-radius:5px;overflow:hidden}
+.grade-progress-track span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--bordeaux-deep),var(--bordeaux));transition:width 1.4s var(--spring) .6s}
+.grade-comment-text{color:var(--ink-2);font-size:clamp(11px,1.45vmin,14px);line-height:1.45;margin-top:1vmin}
+.grade-attendance{display:flex;justify-content:space-between;gap:1vmin;padding-top:1vmin;border-top:1px solid rgba(0,0,0,.06);color:var(--ink-2);font-size:clamp(10px,1.3vmin,13px)}
+.grade-attendance strong{color:var(--olive)}
 
-        /* Pagination dashboard masquée — une seule page */
-        .pagination { display: none; }
+/* actus slide */
+.news-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.8fr);gap:2vmin;flex:1;min-height:0}
+.news-feature{display:flex;flex-direction:column;gap:1.2vmin;min-width:0;min-height:0}
+.news-hero-img{flex:0 0 clamp(120px,20vh,200px);height:clamp(120px,20vh,200px);border-radius:1.8vmin;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-deep));display:flex;align-items:center;justify-content:center}
+.news-hero-img::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.13),transparent 32%);animation:spin 16s linear infinite}
+.news-hero-img svg{width:22vmin;height:22vmin;fill:rgba(255,255,255,.12);position:relative}
+.news-full-title{font-size:clamp(20px,3.4vmin,32px);font-weight:800;line-height:1.14;letter-spacing:-.02em}
+.news-meta-large{display:flex;flex-wrap:wrap;gap:1vmin 2.5vmin;font-size:clamp(12px,1.7vmin,16px);color:var(--ink-2);border-bottom:1px solid #ddd;padding-bottom:1vmin}
+.news-body{max-width:76ch;font-size:clamp(14px,2.2vmin,19px);line-height:1.5;color:#333;overflow:hidden}
+.news-body p{margin-bottom:.7em}
+.news-sidebar{display:flex;flex-direction:column;gap:1.6vmin;min-height:0}
+.news-side-card{flex:1;min-height:0}
+.news-side-title{margin-bottom:1vmin}
+.news-side-item{padding:1vmin 0;border-top:1px solid rgba(0,0,0,.06)}
+.news-side-item:first-of-type{border-top:none}
+.news-side-item span{display:block;margin-bottom:.4vmin;color:var(--bordeaux);font-size:clamp(10px,1.3vmin,12px);font-weight:750;text-transform:uppercase}
+.news-side-item strong{display:block;color:var(--ink);font-size:clamp(11px,1.55vmin,15px);line-height:1.3}
+.news-side-item small{color:var(--ink-2);font-size:clamp(10px,1.25vmin,12px)}
+.news-fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1vmin}
+.news-fact{padding:1.1vmin;border-radius:1.2vmin;background:rgba(111,29,50,.06)}
+.news-fact strong{display:block;color:var(--bordeaux);font-size:clamp(16px,2.3vmin,22px)}
+.news-fact span{color:var(--ink-2);font-size:clamp(10px,1.2vmin,12px)}
+.news-source{margin-top:auto;color:var(--ink-2);font-size:clamp(10px,1.2vmin,12px)}
 
-        /* -------------------------------------------------------------------
-           BOTTOM SHEET
-        ------------------------------------------------------------------- */
-        .bottom-sheet {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh;
-            background: var(--bg-color); z-index: 100;
-            transform: translateY(100%);
-            transition: transform 0.5s var(--apple-ease);
-            display: flex; flex-direction: column;
-            border-radius: var(--sheet-radius);
-            box-shadow: 0 -1px 0 rgba(0,0,0,0.06), 0 -8px 32px rgba(0,0,0,0.08);
-            touch-action: none;
-            will-change: transform, border-radius;
-        }
+/* EDT slide */
+.schedule-day-header{display:flex;justify-content:space-between;align-items:center;gap:2vmin}
+.schedule-day-tag{color:var(--olive);font-size:clamp(11px,1.5vmin,14px);font-weight:700;white-space:nowrap}
+.schedule-sheet-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:2vmin;flex:1;min-height:0}
+.timeline{display:flex;flex-direction:column;justify-content:space-between;gap:.8vmin;min-height:0}
+.timeline-item{flex:1;display:flex;gap:2.4vmin;align-items:stretch;min-height:0}
+.timeline-time{display:flex;flex-direction:column;justify-content:center;width:9.6vmin;min-width:4.2em;font-size:clamp(12px,1.6vmin,16px);font-weight:650;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.timeline-time span{font-size:clamp(10px,1.2vmin,12px);font-weight:500}
+.timeline-content{flex:1;display:flex;flex-direction:column;justify-content:center;background:#fff;border-radius:1.6vmin;padding:1.3vmin 1.9vmin;border-left:1.3vmin solid var(--bordeaux);box-shadow:0 .8vmin 2vmin rgba(0,0,0,.035);min-width:0;transition:transform .25s var(--spring),box-shadow .25s var(--spring)}
+@media (hover:hover){.timeline-content:hover{transform:translateX(4px);box-shadow:0 1.2vmin 2.6vmin rgba(0,0,0,.06)}}
+.timeline-content h3{margin:0 0 .5vmin;font-size:clamp(14px,1.9vmin,19px)}
+.timeline-content h3 span{font-size:clamp(11px,1.4vmin,14px);color:var(--ink-2);font-weight:550}
+.timeline-content p{font-size:clamp(11px,1.45vmin,15px);color:var(--ink-2);line-height:1.3}
+.timeline-break .timeline-content{border-left-color:var(--bordeaux-soft);background:rgba(255,255,255,.55)}
+.schedule-sidebar{display:flex;flex-direction:column;gap:1.6vmin;min-height:0}
+.schedule-side-card{display:flex;flex:1;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden}
+.schedule-side-card h3{margin-bottom:.8vmin}
+.schedule-task{display:flex;align-items:flex-start;gap:1vmin;padding:.9vmin 0;border-top:1px solid rgba(0,0,0,.06);color:var(--ink);font-size:clamp(11px,1.5vmin,15px);line-height:1.35}
+.schedule-task:first-of-type{border-top:none}
+.schedule-task time{flex:0 0 4.6em;color:var(--bordeaux);font-weight:750}
 
-        .sheet-handle-container {
-            width: 100%; height: 44px;
-            display: flex; justify-content: center; align-items: center;
-            flex-shrink: 0; z-index: 105; cursor: grab;
-        }
-        .sheet-handle {
-            width: 36px; height: 4px;
-            background: rgba(80, 80, 80, 0.22);
-            border-radius: 4px;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-        .sheet-handle-container:active .sheet-handle {
-            background: rgba(80, 80, 80, 0.45);
-            transform: scaleX(0.88);
-        }
-        .sheet-pagination { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 0 max(18px, env(safe-area-inset-bottom)); flex-shrink: 0; }
-        .sheet-page-indicator { width: 6px; height: 6px; border-radius: 6px; background: rgba(80, 80, 80, 0.2); transition: width 0.35s var(--apple-ease), background-color 0.35s ease; }
-        .sheet-page-indicator.active { width: 20px; background: var(--bordeaux); }
+/* sécu slide */
+#slide-3 .sheet-title{color:var(--olive)}
+.cyber-status-large{display:flex;align-items:center;gap:2.4vmin;padding:1.6vmin 2.2vmin;margin:0;background:var(--card-strong);
+    border:1px solid var(--stroke);border-radius:1.8vmin;box-shadow:var(--shadow-s);flex-shrink:0}
+.cyber-status-icon{width:6vmin;height:6vmin;min-width:36px;min-height:36px;background:rgba(163,184,153,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cyber-status-icon svg{width:55%;height:55%;fill:var(--olive)}
+.cyber-status-text h2{font-size:clamp(16px,2.6vmin,25px);color:var(--olive)}
+.cyber-status-text p{font-size:clamp(11px,1.5vmin,15px);color:var(--ink-2);margin-top:.4vmin}
+.security-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5vmin;flex-shrink:0}
+.security-metric{padding:1.3vmin 1.7vmin;border-radius:1.5vmin;background:var(--card-strong);border:1px solid var(--stroke);min-width:0}
+.security-metric strong{display:block;color:var(--olive);font-size:clamp(16px,2.4vmin,24px);font-variant-numeric:tabular-nums}
+.security-metric span{color:var(--ink-2);font-size:clamp(11px,1.3vmin,13px)}
+.security-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.8fr);gap:2vmin;flex:1;min-height:0}
+.security-panel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.security-panel h3{margin-bottom:.8vmin}
+.cyber-logs{display:flex;flex-direction:column;justify-content:space-between;gap:.7vmin;flex:1;min-height:0}
+.log-item{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1.5vmin;background:#fff;padding:.8vmin 1.6vmin;border-radius:1.3vmin;font-size:clamp(10px,1.4vmin,14px);border-left:.8vmin solid #ddd;min-width:0}
+.log-item span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-item strong{font-variant-numeric:tabular-nums}
+.log-item.success{border-left-color:var(--olive-soft)}.log-item.success em{color:var(--olive);font-style:normal;font-weight:750}
+.log-item.warning{border-left-color:#e6a817}.log-item.warning em{color:#9a6b0a;font-style:normal;font-weight:750}
+.log-item.danger{border-left-color:var(--bordeaux)}.log-item.danger em{color:var(--bordeaux);font-style:normal;font-weight:750}
+.security-aside{display:flex;flex-direction:column;gap:1.6vmin;min-height:0}
+.security-aside .security-panel{flex:1}
+.security-controls{display:flex;flex-direction:column;gap:.5vmin;overflow:hidden}
+.security-control{display:flex;justify-content:space-between;align-items:center;gap:1vmin;padding:.8vmin 0;border-top:1px solid rgba(0,0,0,.06);color:var(--ink);font-size:clamp(11px,1.4vmin,14px)}
+.security-control:first-child{border-top:none}
+.security-control span:last-child{color:var(--olive);font-weight:750;white-space:nowrap}
 
-        /* --- CARROUSEL ULTRA ROBUSTE --- */
-        .sheet-slides-wrapper {
-            flex: 1;
-            overflow: hidden;
-            width: 100%;
-            position: relative;
-            touch-action: none;
-            user-select: none;
-        }
+/* ── HOME INDICATOR ───────────────────────────────────────────── */
+.home-indicator{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:55;
+    width:16vmin;min-width:90px;height:4px;border-radius:4px;background:rgba(26,26,26,.28);cursor:pointer;border:none;padding:0;
+    transition:background .3s ease,transform .3s var(--spring);animation:hi-in 1s var(--spring) 1.4s both}
+.home-indicator:hover{background:rgba(26,26,26,.5)}
+.home-indicator:active{transform:translateX(-50%) scaleX(.85)}
+@keyframes hi-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+body.sheet-open .home-indicator{opacity:0;pointer-events:none;transition:opacity .3s ease}
 
-        .sheet-slides-track {
-            display: flex;
-            width: 400%;
-            height: 100%;
-            transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform;
-        }
-        
-        .sheet-slide {
-            flex: 0 0 25%;
-            width: 25%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            box-sizing: border-box;
-            overflow: hidden; 
-        }
+/* ── TOASTS NOTIFICATIONS ─────────────────────────────────────── */
+.toast-zone{position:fixed;top:calc(26px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:120;
+    display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,480px)}
+.toast{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border-radius:18px;
+    background:rgba(255,255,255,.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    border:1px solid rgba(255,255,255,.7);box-shadow:0 1.2vmin 3.4vmin rgba(30,20,20,.14);
+    transform:translateY(-140%);opacity:0;transition:transform .6s var(--spring),opacity .45s ease}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-ico{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toast-ico svg{width:16px;height:16px}
+.toast-ico.bdx{background:rgba(111,29,50,.13)}.toast-ico.bdx svg{fill:var(--bordeaux)}
+.toast-ico.olv{background:rgba(74,81,71,.14)}.toast-ico.olv svg{fill:var(--olive)}
+.toast-body{min-width:0;flex:1}
+.toast-app{font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.toast-msg{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-time{font-size:11px;color:var(--ink-3);flex-shrink:0;font-variant-numeric:tabular-nums}
 
-        .slide-inner {
-            flex: 1;
-            overflow-y: auto;
-            overflow-x: hidden;
-            height: 100%;
-            width: 100%;
-            padding: 2vmin clamp(24px, 8vmin, 100px);
-            box-sizing: border-box;
-            overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        /* CONTENU RICHE */
-        .sheet-title { font-size: clamp(26px, 6vmin, 52px); font-weight: 800; color: var(--bordeaux); margin-bottom: 1vh; letter-spacing: -0.03em; }
-        .sheet-subtitle { font-size: 3.5vmin; font-weight: 700; color: var(--text-dark); margin: 4vh 0 2vh 0; }
-        
-        .pronote-large-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4vh; border-bottom: 1px solid #ddd; padding-bottom: 3vh;}
-        .pronote-large-score { font-size: 12vmin; font-weight: 800; color: var(--bordeaux); line-height: 1; }
-        .pronote-large-score span { font-size: 4vmin; color: var(--text-gray); }
-        
-        .grades-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 2vmin; overflow: hidden; box-shadow: 0 1vmin 3vmin rgba(0,0,0,0.03); }
-        .grades-table th { background: #f9f9f9; padding: 2vmin; text-align: left; font-size: 2.2vmin; color: var(--text-gray); font-weight: 600; }
-        .grades-table td { padding: 2vmin; border-bottom: 1px solid #eee; font-size: 2.5vmin; }
-        .grades-table tr:last-child td { border-bottom: none; }
-        .note-badge { background: var(--bordeaux-light); color: var(--bordeaux); padding: 0.5vmin 1.5vmin; border-radius: 2vmin; font-weight: 700; font-size: 2.5vmin; }
-
-        .timeline { display: flex; flex-direction: column; gap: 2.5vmin; }
-        .timeline-item { display: flex; gap: 3vmin; }
-        .timeline-time { width: 12vmin; text-align: right; font-size: 2.8vmin; font-weight: 600; color: var(--text-gray); padding-top: 2vmin; }
-        .timeline-content { flex: 1; background: #fff; border-radius: 2vmin; padding: 2.5vmin; border-left: 1.5vmin solid var(--bordeaux); box-shadow: 0 1vmin 2vmin rgba(0,0,0,0.03); }
-        .timeline-content h3 { font-size: 3.2vmin; margin-bottom: 1vmin; }
-        .timeline-content p { font-size: 2.2vmin; color: var(--text-gray); }
-
-        .news-hero-img { width: 100%; height: clamp(120px, 24vh, 250px); background: linear-gradient(135deg, var(--bordeaux), #4a0f1f); border-radius: var(--radius); margin-bottom: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .news-hero-img svg { width: 25vmin; height: 25vmin; fill: rgba(255,255,255,0.1); }
-        #slide-1 .slide-inner { display: flex; flex-direction: column; gap: clamp(8px, 1.3vh, 14px); }
-        #slide-1 .sheet-title { margin-bottom: 0; }
-        .news-full-title { font-size: clamp(24px, 4.2vmin, 40px); font-weight: 800; line-height: 1.12; margin-bottom: 0; }
-        .news-meta-large { display: flex; flex-wrap: wrap; gap: 1vmin 2.5vmin; font-size: clamp(14px, 1.8vmin, 18px); color: var(--text-gray); margin-bottom: 0; border-bottom: 1px solid #ddd; padding-bottom: 1vh; }
-        .news-body { flex: 1; min-height: 0; max-width: 76ch; overflow: hidden; font-size: clamp(16px, 2.3vmin, 21px); line-height: 1.5; color: #333; }
-        .news-body p { margin-bottom: 0.8em; }
-
-        .cyber-status-large { background: #fff; border-radius: var(--radius); padding: 4vmin; display: flex; align-items: center; gap: 4vmin; box-shadow: 0 1vmin 3vmin rgba(0,0,0,0.03); margin-bottom: 4vh; flex-shrink: 0; }
-        .cyber-status-icon { width: 10vmin; height: 10vmin; background: rgba(163, 184, 153, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .cyber-status-icon svg { width: 6vmin; height: 6vmin; fill: var(--olive); }
-        .cyber-status-text h2 { font-size: 4vmin; color: var(--olive); }
-        .cyber-status-text p { font-size: 2.2vmin; color: var(--text-gray); margin-top: 0.5vh; }
-        .cyber-logs { display: flex; flex-direction: column; gap: 2vmin; }
-        .log-item { background: #fff; padding: 2vmin 3vmin; border-radius: 1.5vmin; display: flex; justify-content: space-between; font-size: 2.2vmin; border-left: 0.8vmin solid #ddd; }
-        .log-item.success { border-left-color: #a3b899; }
-        .log-item.warning { border-left-color: #e6a817; }
-        .log-item.danger { border-left-color: var(--bordeaux); }
-
-        .detail-period, .panel-caption { color: var(--text-gray); font-size: clamp(13px, 1.6vmin, 16px); font-weight: 500; }
-        .grade-dashboard { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
-        .grade-panel, .schedule-side-card, .security-panel, .news-side-card { min-width: 0; background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.8); border-radius: 1.8vmin; padding: 2vmin; box-shadow: 0 0.7vmin 2vmin rgba(0,0,0,0.035); }
-        .grade-table-panel { display: flex; flex-direction: column; min-height: 0; }
-        .grade-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 1vmin; margin-bottom: 1.2vmin; }
-        .grade-panel-heading h3, .news-side-title, .schedule-side-card h3, .security-panel h3 { color: var(--text-dark); font-size: clamp(14px, 2vmin, 20px); font-weight: 700; }
-        #slide-0 .slide-inner, #slide-2 .slide-inner, #slide-3 .slide-inner { display: flex; flex-direction: column; gap: 1.5vmin; }
-        #slide-0 .sheet-title, #slide-2 .sheet-title, #slide-3 .sheet-title { display: flex; justify-content: space-between; align-items: baseline; gap: 2vmin; margin-bottom: 0; }
-        #slide-0 .pronote-large-header { margin: 0; padding: 1.5vmin 2vmin; align-items: center; background: rgba(255,255,255,0.78); border: 1px solid rgba(255,255,255,0.8); border-radius: 1.8vmin; }
-        #slide-0 .pronote-large-score { font-size: clamp(36px, 8vmin, 74px); }
-        #slide-0 .grades-table { flex: 1; }
-        #slide-0 .grades-table th { padding: 1vmin 1.4vmin; font-size: clamp(12px, 1.55vmin, 16px); }
-        #slide-0 .grades-table td { padding: 1vmin 1.4vmin; font-size: clamp(13px, 1.7vmin, 17px); }
-        #slide-0 .note-badge { font-size: clamp(13px, 1.7vmin, 17px); }
-        #slide-0 .sheet-subtitle { margin: 0; font-size: clamp(15px, 2vmin, 20px); }
-        .grade-aside { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
-        .grade-aside .grade-panel { display: flex; flex: 1; flex-direction: column; justify-content: space-between; min-height: 0; }
-        .grade-upcoming { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 1vmin; }
-        .grade-upcoming-item { display: grid; grid-template-columns: 5.5em 1fr; gap: 1vmin; align-items: center; padding: 0.8vmin 0; border-top: 1px solid rgba(0,0,0,0.06); font-size: clamp(12px, 1.55vmin, 16px); }
-        .grade-upcoming-date { color: var(--bordeaux); font-weight: 700; }
-        .grade-comment-text { color: var(--text-gray); font-size: clamp(13px, 1.5vmin, 15px); line-height: 1.4; }
-        .grade-attendance { display: flex; justify-content: space-between; gap: 1vmin; padding-top: 1vmin; border-top: 1px solid rgba(0,0,0,0.06); color: var(--text-gray); font-size: clamp(12px, 1.3vmin, 13px); }
-        .grade-attendance strong { color: var(--olive); }
-        .grade-subject-progress { display: flex; flex-direction: column; gap: 0.8vmin; margin-top: 1vmin; }
-        .grade-progress-row { display: grid; grid-template-columns: 7em 1fr 2.5em; gap: 0.8vmin; align-items: center; font-size: clamp(13px, 1.35vmin, 14px); color: var(--text-gray); }
-        .grade-progress-track { height: 5px; background: #e9e5e2; border-radius: 5px; overflow: hidden; }
-        .grade-progress-track span { display: block; height: 100%; background: var(--bordeaux); border-radius: inherit; }
-
-        #slide-1 .slide-inner { gap: 1.5vmin; }
-        .news-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
-        .news-feature { display: flex; flex-direction: column; gap: 1.2vmin; min-width: 0; min-height: 0; }
-        .news-feature .news-hero-img { flex: 0 0 clamp(130px, 22vh, 220px); height: clamp(130px, 22vh, 220px); }
-        .news-feature .news-full-title { font-size: clamp(22px, 3.5vmin, 34px); }
-        .news-feature .news-body { max-width: none; }
-        .news-sidebar { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
-        .news-side-card { flex: 1; min-height: 0; }
-        .news-side-title { margin-bottom: 1.2vmin; }
-        .news-side-item { padding: 1vmin 0; border-top: 1px solid rgba(0,0,0,0.06); }
-        .news-side-item span { display: block; margin-bottom: 0.5vmin; color: var(--bordeaux); font-size: clamp(10px, 1.3vmin, 13px); font-weight: 700; text-transform: uppercase; }
-        .news-side-item strong { display: block; color: var(--text-dark); font-size: clamp(12px, 1.6vmin, 16px); line-height: 1.3; }
-        .news-side-item small { color: var(--text-gray); font-size: clamp(10px, 1.25vmin, 13px); }
-        .news-fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1vmin; }
-        .news-fact { padding: 1vmin; border-radius: 1vmin; background: rgba(111,29,50,0.06); }
-        .news-fact strong { display: block; color: var(--bordeaux); font-size: clamp(17px, 2.4vmin, 24px); }
-        .news-fact span { color: var(--text-gray); font-size: clamp(10px, 1.25vmin, 13px); }
-        .news-source { margin-top: 1vmin; color: var(--text-gray); font-size: clamp(10px, 1.25vmin, 13px); }
-
-        #slide-2 .sheet-subtitle { margin: 0; font-size: clamp(15px, 2.1vmin, 21px); }
-        .schedule-day-header { display: flex; justify-content: space-between; align-items: center; gap: 2vmin; }
-        .schedule-day-tag { color: var(--olive); font-size: clamp(11px, 1.5vmin, 15px); font-weight: 700; white-space: nowrap; }
-        .schedule-sheet-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
-        #slide-2 .timeline { justify-content: space-between; gap: 0.8vmin; min-height: 0; }
-        #slide-2 .timeline-item { flex: 1; align-items: stretch; min-height: 0; }
-        #slide-2 .timeline-time { display: flex; flex-direction: column; justify-content: center; width: 10vmin; min-width: 4.2em; padding: 0; font-size: clamp(12px, 1.6vmin, 16px); }
-        #slide-2 .timeline-time span { font-size: clamp(10px, 1.2vmin, 13px) !important; }
-        #slide-2 .timeline-content { display: flex; flex-direction: column; justify-content: center; padding: 1.2vmin 1.8vmin; }
-        #slide-2 .timeline-content h3 { margin: 0 0 0.5vmin; font-size: clamp(14px, 1.9vmin, 19px); }
-        #slide-2 .timeline-content h3 span { font-size: clamp(11px, 1.4vmin, 14px) !important; }
-        #slide-2 .timeline-content p { font-size: clamp(11px, 1.45vmin, 15px); line-height: 1.3; }
-        .schedule-sidebar { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
-        .schedule-side-card { display: flex; flex: 1; flex-direction: column; justify-content: space-between; min-height: 0; }
-        .schedule-side-card h3 { margin-bottom: 1vmin; }
-        .schedule-task { display: flex; align-items: flex-start; gap: 1vmin; padding: 1vmin 0; border-top: 1px solid rgba(0,0,0,0.06); color: var(--text-dark); font-size: clamp(11px, 1.5vmin, 15px); line-height: 1.35; }
-        .schedule-task time { flex: 0 0 4.5em; color: var(--bordeaux); font-weight: 700; }
-        .schedule-sidebar, .security-aside { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
-        .timeline-break .timeline-content { border-left-color: var(--bordeaux-light); background: rgba(255,255,255,0.52); }
-
-        #slide-3 .sheet-title { color: var(--olive); }
-        #slide-3 .cyber-status-large { margin: 0; padding: 1.5vmin 2vmin; gap: 2vmin; }
-        #slide-3 .cyber-status-icon { width: 6vmin; height: 6vmin; }
-        #slide-3 .cyber-status-icon svg { width: 3.5vmin; height: 3.5vmin; }
-        #slide-3 .cyber-status-text h2 { font-size: clamp(17px, 2.6vmin, 26px); }
-        #slide-3 .cyber-status-text p { font-size: clamp(11px, 1.5vmin, 15px); }
-        .security-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5vmin; }
-        .security-metric { padding: 1.3vmin 1.7vmin; border-radius: 1.5vmin; background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.8); }
-        .security-metric strong { display: block; color: var(--olive); font-size: clamp(17px, 2.5vmin, 25px); }
-        .security-metric span { color: var(--text-gray); font-size: clamp(12px, 1.35vmin, 14px); }
-        .security-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
-        .security-panel { display: flex; flex-direction: column; min-height: 0; }
-        .security-panel h3 { margin-bottom: 1vmin; }
-        #slide-3 .cyber-logs { justify-content: space-between; gap: 0.8vmin; flex: 1; min-height: 0; }
-        #slide-3 .log-item { flex: 1; align-items: center; padding: 0.8vmin 1.5vmin; font-size: clamp(10px, 1.35vmin, 14px); }
-        .security-controls { display: flex; flex-direction: column; gap: 0.7vmin; }
-        .security-control { display: flex; justify-content: space-between; align-items: center; gap: 1vmin; padding: 0.8vmin 0; border-top: 1px solid rgba(0,0,0,0.06); color: var(--text-dark); font-size: clamp(11px, 1.4vmin, 14px); }
-        .security-control span:last-child { color: var(--olive); font-weight: 700; white-space: nowrap; }
-
-        @media (max-width: 760px) {
-            .grade-dashboard, .news-layout, .schedule-sheet-layout, .security-layout { grid-template-columns: minmax(0, 1fr); }
-            .grade-dashboard { grid-template-rows: minmax(0, 1fr) auto; }
-            .grade-aside, .news-sidebar, .schedule-sidebar, .security-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .grade-aside .grade-panel, .news-side-card, .schedule-side-card, .security-aside .security-panel { min-height: 0; }
-            .news-layout { grid-template-rows: minmax(0, 1fr) auto; }
-            .schedule-sheet-layout { grid-template-rows: minmax(0, 1fr) auto; }
-            .security-layout { grid-template-rows: minmax(0, 1fr) auto; }
-        }
-
-        @media (max-height: 600px) and (orientation: landscape) {
-            .header { height: 18vh; }
-            .time { font-size: 9vmin; }
-            .card { padding: 2vmin; }
-            .pronote-score { font-size: 12vmin; }
-            .chart-container { width: 24vmin; height: 12vmin; }
-            .sheet-handle-container { height: 46px; min-height: 46px; gap: 5px; }
-            .slide-inner { padding: 1.5vmin 10vmin; }
-            #slide-1 .slide-inner { gap: 6px; }
-            #slide-1 .news-hero-img { height: 16vh; min-height: 72px; max-height: 100px; }
-            .news-full-title { font-size: clamp(20px, 3.5vmin, 28px); }
-            .news-body { font-size: clamp(14px, 1.8vmin, 16px); line-height: 1.35; }
-        }
-
-        @media (max-width: 420px) and (max-height: 700px) and (orientation: portrait) {
-            .sheet-handle-container { height: 42px; min-height: 42px; gap: 4px; }
-            .slide-inner { padding: 12px 24px; }
-            #slide-1 .slide-inner { gap: 6px; }
-            #slide-1 .news-hero-img { height: clamp(78px, 17vh, 100px); }
-            #slide-1 .news-hero-img svg { width: 18vmin; height: 18vmin; }
-            .news-full-title { font-size: 22px; }
-            .news-meta-large { gap: 4px 10px; padding-bottom: 6px; font-size: 13px; }
-            .news-body { font-size: 14px; line-height: 1.32; }
-        }
-
-        @media (max-width: 600px) {
-            .detail-period { display: none; }
-            .grade-dashboard { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
-            .grade-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-            .grade-panel, .schedule-side-card, .security-panel, .news-side-card { padding: 8px; border-radius: 12px; }
-            #slide-0 .grades-table th:nth-child(3), #slide-0 .grades-table td:nth-child(3),
-            #slide-0 .grades-table th:nth-child(4), #slide-0 .grades-table td:nth-child(4) { display: none; }
-            .grade-upcoming-item { grid-template-columns: 1fr; gap: 2px; }
-            .grade-progress-row { grid-template-columns: 1fr 2.5em; }
-            .grade-progress-track { display: none; }
-            .news-layout { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
-            .news-feature { gap: 6px; }
-            .news-feature .news-hero-img { flex-basis: 88px; height: 88px; }
-            .news-feature .news-hero-img svg { width: 64px; height: 64px; }
-            .news-feature .news-full-title { font-size: 18px; }
-            .news-meta-large { font-size: 11px; padding-bottom: 4px; }
-            .news-feature .news-body { font-size: 12px; line-height: 1.3; }
-            .news-feature .news-body p { margin-bottom: 0.35em; }
-            .news-sidebar { grid-template-columns: 1.3fr 1fr; gap: 6px; }
-            .news-side-title { font-size: 12px; }
-            .news-side-item { padding: 4px 0; }
-            .news-side-item span, .news-side-item small, .news-fact span, .news-source { font-size: 9px; }
-            .news-side-item strong { font-size: 10px; }
-            .news-sidebar { height: 98px; max-height: 98px; overflow: hidden; }
-            .news-side-card { min-width: 0; overflow: hidden; }
-            .news-side-title { margin-bottom: 3px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-            .news-side-item { padding: 3px 0; }
-            .news-side-item span, .news-side-item small, .news-source { display: none; }
-            .news-side-item strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-            .schedule-sheet-layout { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
-            #slide-2 .timeline { gap: 3px; }
-            #slide-2 .timeline-content { padding: 4px 7px; }
-            #slide-2 .timeline-content h3 { font-size: 12px; }
-            #slide-2 .timeline-content p { font-size: 10px; }
-            .schedule-day-tag { font-size: 10px; }
-            .schedule-sidebar { height: 90px; max-height: 90px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: hidden; }
-            .schedule-side-card { overflow: hidden; }
-            .schedule-side-card .schedule-task:nth-of-type(n+3) { display: none; }
-            .schedule-task { gap: 4px; padding: 4px 0; font-size: 10px; }
-            .schedule-task time { flex-basis: 4em; }
-            .schedule-task span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-            .security-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-            .security-metric { min-width: 0; padding: 5px 3px; }
-            .security-metric strong { font-size: 11px; white-space: nowrap; }
-            .security-metric span { font-size: 8px; line-height: 1.15; }
-            .security-layout { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
-            #slide-3 .cyber-status-large { padding: 8px 10px; }
-            #slide-3 .cyber-status-text h2 { font-size: 14px; }
-            #slide-3 .cyber-status-text p { font-size: 10px; }
-            #slide-3 .cyber-logs { gap: 3px; }
-            #slide-3 .log-item { padding: 4px 6px; font-size: 9px; }
-            .security-aside { height: 90px; max-height: 90px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: hidden; }
-            .security-control { align-items: flex-start; flex-direction: column; gap: 2px; padding: 4px 0; font-size: 9px; }
-            .security-controls .security-control:nth-child(n+3) { display: none; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .sheet-slides-track, .sheet-page-indicator,
-            .card, .bottom-sheet, .dashboard, .sheet-handle { transition-duration: 0.01ms !important; }
-        }
-    </style>
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width:760px){
+    .grade-dashboard,.news-layout,.schedule-sheet-layout,.security-layout{grid-template-columns:minmax(0,1fr)}
+    .grade-dashboard{grid-template-rows:minmax(0,1fr) auto}
+    .grade-aside,.news-sidebar,.schedule-sidebar,.security-aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .news-layout{grid-template-rows:minmax(0,1fr) auto}
+    .schedule-sheet-layout{grid-template-rows:minmax(0,1fr) auto}
+    .security-layout{grid-template-rows:minmax(0,1fr) auto}
+}
+@media (max-height:600px) and (orientation:landscape){
+    .dashboard{padding-top:calc(20px + env(safe-area-inset-top))}
+    .time{font-size:9vmin}
+    .card{padding:2vmin 2.6vmin}
+    .pronote-score{font-size:10.5vmin}
+    .chart-container{width:26vmin;height:13vmin}
+    .slide-inner{padding:1vmin clamp(20px,9vmin,110px)}
+}
+@media (max-width:600px){
+    .detail-period{display:none}
+    .grade-dashboard{grid-template-rows:minmax(0,1fr) auto;gap:6px}
+    .grade-aside{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .grade-panel,.schedule-side-card,.security-panel,.news-side-card{padding:8px;border-radius:12px}
+    #slide-0 .grades-table th:nth-child(3),#slide-0 .grades-table td:nth-child(3),
+    #slide-0 .grades-table th:nth-child(4),#slide-0 .grades-table td:nth-child(4){display:none}
+    .grade-upcoming-item{grid-template-columns:1fr;gap:2px}
+    .grade-progress-row{grid-template-columns:1fr 2.5em}
+    .grade-progress-track{display:none}
+    .news-layout{grid-template-rows:minmax(0,1fr) auto;gap:6px}
+    .news-feature{gap:6px}
+    .news-hero-img{flex-basis:84px;height:84px}
+    .news-hero-img svg{width:56px;height:56px}
+    .news-full-title{font-size:18px}
+    .news-meta-large{font-size:11px;padding-bottom:4px}
+    .news-body{font-size:12px;line-height:1.32}
+    .news-body p{margin-bottom:.35em}
+    .news-sidebar{height:96px;max-height:96px;overflow:hidden}
+    .news-side-item span,.news-side-item small,.news-fact span,.news-source{display:none}
+    .news-side-item strong{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .schedule-sheet-layout{grid-template-rows:minmax(0,1fr) auto;gap:6px}
+    #slide-2 .timeline{gap:3px}
+    #slide-2 .timeline-content{padding:4px 7px}
+    #slide-2 .timeline-content h3{font-size:12px}
+    #slide-2 .timeline-content p{font-size:10px}
+    .schedule-day-tag{font-size:10px}
+    .schedule-sidebar{height:88px;max-height:88px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:hidden}
+    .schedule-side-card .schedule-task:nth-of-type(n+3){display:none}
+    .schedule-task{gap:4px;padding:4px 0;font-size:10px}
+    .schedule-task span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    .security-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+    .security-metric{padding:5px}
+    .security-metric strong{font-size:11px;white-space:nowrap}
+    .security-metric span{font-size:8px;line-height:1.15}
+    .security-layout{grid-template-rows:minmax(0,1fr) auto;gap:6px}
+    #slide-3 .cyber-status-large{padding:8px 10px}
+    #slide-3 .cyber-status-text h2{font-size:14px}
+    #slide-3 .cyber-status-text p{font-size:10px}
+    #slide-3 .cyber-logs{gap:3px}
+    #slide-3 .log-item{padding:4px 6px;font-size:9px}
+    .security-aside{height:88px;max-height:88px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:hidden}
+    .security-control{flex-direction:column;align-items:flex-start;gap:2px;padding:4px 0;font-size:9px}
+    .security-controls .security-control:nth-child(n+3){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+    .sheet-slides-track,.sheet-page-indicator,.card,.bottom-sheet,.dashboard,.sheet-handle,
+    .blob,.wx-rays,.news-image::before,.progress-fill::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<base target="_blank">
 </head>
 <body>
 
-    <div class="bg-shape bg-shape-1"></div>
-    <div class="bg-shape bg-shape-2"></div>
-    <div class="bg-shape bg-shape-3"></div>
+<!-- FOND VIVANT -->
+<div class="bg-stage" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 
-    <div class="dashboard" id="mainDashboard">
-        
-        <header class="header">
-            <div class="header-left">
-                <div class="time">07:00</div>
-                <div class="date-container">
-                    <div class="date">Lundi 16 Juin</div>
-                    <div class="greeting">Bonne journée.</div>
-                </div>
+<!-- BARRE DE STATUT -->
+<div class="statusbar">
+    <div class="os-tag"><span class="os-dot"></span>DASHBOARD OS</div>
+    <div class="sb-icons">
+        <div class="sb-sig"><i></i><i></i><i></i><i></i></div>
+        <div class="sb-wifi"><i></i><i></i><i></i></div>
+        <div class="sb-batt"><i id="battFill"></i></div>
+    </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<main class="dashboard" id="mainDashboard">
+
+    <header class="header rise" style="animation-delay:.05s">
+        <div class="header-left">
+            <div class="clock-wrap">
+                <div class="time" id="clock">07<span class="colon">:</span>00</div>
+                <div class="time-sub"><span class="live-dot"></span><span class="time-note" id="secLabel">synchronisé</span></div>
             </div>
-            <div class="header-right">
-                <div class="weather">
-                    <div class="weather-icon">
-                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            <div class="date-container">
+                <div class="date" id="dateLabel">—</div>
+                <div class="greeting" id="greeting">Bonne journée.</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="weather">
+                <div class="wx-icon">
+                    <div class="wx-sun"></div>
+                    <div class="wx-rays"><i style="transform:translate(-50%,-50%) rotate(0deg) translateY(-2.5vmin)"></i><i style="transform:translate(-50%,-50%) rotate(45deg) translateY(-2.5vmin)"></i><i style="transform:translate(-50%,-50%) rotate(90deg) translateY(-2.5vmin)"></i><i style="transform:translate(-50%,-50%) rotate(135deg) translateY(-2.5vmin)"></i><i style="transform:translate(-50%,-50%) rotate(180deg) translateY(-2.5vmin)"></i><i style="transform:translate(-50%,-50%) rotate(225deg) translateY(-2.5vmin)"></i><i style="transform:translate(-50%,-50%) rotate(270deg) translateY(-2.5vmin)"></i><i style="transform:translate(-50%,-50%) rotate(315deg) translateY(-2.5vmin)"></i></div>
+                    <div class="wx-cloud"></div>
+                </div>
+                <div class="weather-info">
+                    <div class="weather-temp" id="wxTemp">18°C</div>
+                    <div class="weather-desc">Nuageux · Rennes</div>
+                </div>
+                <div class="weather-hl"><div>↑ 21°</div><div>↓ 14°</div></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="grid-container">
+
+        <div class="column">
+            <!-- PRONOTE -->
+            <div class="card rise" style="animation-delay:.15s" onclick="openSheet(0)">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="ct-ico ico-bdx"><svg viewBox="0 0 24 24"><path d="M4 10h3v12H4zM10.5 6h3v16h-3zM17 3h3v19h-3z"/></svg></span>
+                        Pronote
+                    </div>
+                    <span class="card-link">Détails →</span>
+                </div>
+                <div class="pronote-content">
+                    <div class="pronote-left">
+                        <div class="pronote-label">Moyenne générale</div>
+                        <div class="pronote-score-row"><span class="pronote-score" id="avgScore">0.0</span><span class="pronote-total">/20</span></div>
+                        <div class="progress-bar"><div class="progress-fill" id="avgBar"></div></div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-tooltip" id="chartTip">17.8</div>
+                        <svg class="chart-svg" viewBox="0 0 300 150" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#6f1d32" stop-opacity="0.22"/>
+                                    <stop offset="100%" stop-color="#6f1d32" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <path class="chart-area" id="chartArea" d="M0,100 C30,100 50,80 80,80 C110,80 130,110 160,110 C190,110 210,50 240,50 C260,50 280,40 300,40 L300,150 L0,150 Z" fill="url(#chartGradient)"/>
+                            <path class="chart-line" id="chartLine" pathLength="1" d="M0,100 C30,100 50,80 80,80 C110,80 130,110 160,110 C190,110 210,50 240,50 C260,50 280,40 300,40" fill="none" stroke="#6f1d32" stroke-width="3" stroke-linecap="round"/>
+                            <circle class="chart-dot" cx="80" cy="80" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
+                            <circle class="chart-dot" cx="160" cy="110" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
+                            <circle class="chart-dot" cx="240" cy="50" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
+                            <circle class="chart-dot" cx="292" cy="41" r="6" fill="#6f1d32" stroke="#fff" stroke-width="2.5"/>
+                            <line x1="240" y1="50" x2="240" y2="150" stroke="#6f1d32" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.45"/>
                         </svg>
                     </div>
-                    <div class="weather-info">
-                        <div class="weather-temp">18°C</div>
-                        <div class="weather-desc">Nuageux - Rennes</div>
+                </div>
+                <div class="pronote-stats">
+                    <div class="stat"><span class="stat-label">Absences</span><span class="stat-value">0</span></div>
+                    <div class="stat"><span class="stat-label">Retards</span><span class="stat-value">0</span></div>
+                    <div class="stat"><span class="stat-label">Matières</span><span class="stat-value">8</span></div>
+                    <div class="stat"><span class="stat-label">Dernière note</span><span class="stat-value up">18.5 ↑</span></div>
+                </div>
+            </div>
+
+            <!-- ACTUALITÉS -->
+            <div class="card rise" style="animation-delay:.25s" onclick="openSheet(1)">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="ct-ico ico-bdx"><svg viewBox="0 0 24 24"><path d="M4 11h16v2H4zm0-4h16v2H4zm0 8h16v2H4z"/><circle cx="4" cy="11" r="2" fill="#6f1d32"/><circle cx="4" cy="7" r="2" fill="#6f1d32" opacity=".5"/><circle cx="4" cy="15" r="2" fill="#6f1d32" opacity=".5"/></svg></span>
+                        Actualités
                     </div>
-                    <div class="weather-high-low">
-                        <div>↑ 21°</div>
-                        <div>↓ 14°</div>
+                    <span class="card-link">Le fil →</span>
+                </div>
+                <div class="news-content">
+                    <div class="news-image">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    </div>
+                    <div class="news-text">
+                        <div class="news-kicker"><span class="news-tag">Cybersécurité</span></div>
+                        <div class="news-title">L'Union Européenne renforce sa cybersécurité</div>
+                        <div class="news-desc">Face à la montée des menaces, l'UE annonce un plan commun pour mieux protéger les infrastructures critiques...</div>
+                        <div class="news-meta"><div class="news-dot"></div><span>Il y a 2 h</span><span>·</span><span>4 min de lecture</span></div>
+                    </div>
+                </div>
+                <div class="news-briefs">
+                    <div class="news-brief"><span class="news-brief-label">Vie du lycée</span><div class="news-brief-title">Les ateliers numériques ouvrent leurs inscriptions</div></div>
+                    <div class="news-brief"><span class="news-brief-label">À retenir</span><div class="news-brief-title">Conseils de classe : calendrier du trimestre</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <!-- EMPLOI DU TEMPS -->
+            <div class="card rise" style="animation-delay:.2s" onclick="openSheet(2)">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="ct-ico ico-olv"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg></span>
+                        Emploi du temps
+                    </div>
+                    <span class="card-link">La journée →</span>
+                </div>
+                <div class="schedule-list">
+                    <div class="schedule-item">
+                        <div class="schedule-time">08:00</div><div class="schedule-line"></div>
+                        <div class="schedule-details"><div class="schedule-subject">Mathématiques</div><div class="schedule-room">Salle 204 · M. Dupont</div></div>
+                        <span class="schedule-state done">Terminé</span>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">10:15</div><div class="schedule-line"></div>
+                        <div class="schedule-details"><div class="schedule-subject">Physique-Chimie</div><div class="schedule-room">Salle 112 · TP dosage</div></div>
+                        <span class="schedule-state next">En cours</span>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">13:30</div><div class="schedule-line"></div>
+                        <div class="schedule-details"><div class="schedule-subject">Anglais LVA</div><div class="schedule-room">Salle 302 · Expression orale</div></div>
+                        <span class="schedule-state">Dans 3 h</span>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">15:15</div><div class="schedule-line"></div>
+                        <div class="schedule-details"><div class="schedule-subject">Histoire-Géographie</div><div class="schedule-room">Salle 207 · L'Union européenne</div></div>
+                        <span class="schedule-state">Dans 5 h</span>
                     </div>
                 </div>
             </div>
-        </header>
 
-        <div class="grid-container">
-            
-            <div class="column">
-                
-                <!-- PRONOTE -->
-                <div class="card" onclick="openSheet(0)">
-                    <div class="card-header">
-                        <div class="card-title">
-                            <svg viewBox="0 0 24 24"><path d="M4 10h3v12H4zM10.5 6h3v16h-3zM17 3h3v19h-3z"/></svg>
-                            Pronote
-                        </div>
-                        <span class="card-link">Voir plus →</span>
+            <!-- VEILLE CYBER -->
+            <div class="cyber-card rise" style="animation-delay:.3s" onclick="openSheet(3)">
+                <div class="cyber-card-top">
+                    <div class="cyber-left">
+                        <svg class="cyber-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                        <div class="cyber-text"><h3>Veille Cyber</h3><p>Analyse terminée à 06:30</p></div>
                     </div>
-                    
-                    <div class="pronote-content">
-                        <div class="pronote-left">
-                            <div class="pronote-label">Moyenne générale</div>
-                            <div>
-                                <span class="pronote-score">17.8</span>
-                                <span class="pronote-total">/20</span>
-                            </div>
-                            <div class="progress-bar"><div class="progress-fill"></div></div>
-                        </div>
-                        
-                        <div class="chart-container">
-                            <div class="chart-tooltip">17.8</div>
-                            <svg class="chart-svg" viewBox="0 0 300 150" preserveAspectRatio="none">
-                                <defs>
-                                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#6f1d32" stop-opacity="0.2"/>
-                                        <stop offset="100%" stop-color="#6f1d32" stop-opacity="0"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M0,100 C30,100 50,80 80,80 C110,80 130,110 160,110 C190,110 210,50 240,50 C260,50 280,40 300,40 L300,150 L0,150 Z" fill="url(#chartGradient)"/>
-                                <path d="M0,100 C30,100 50,80 80,80 C110,80 130,110 160,110 C190,110 210,50 240,50 C260,50 280,40 300,40" fill="none" stroke="#6f1d32" stroke-width="3"/>
-                                <circle cx="80" cy="80" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
-                                <circle cx="160" cy="110" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
-                                <circle cx="240" cy="50" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
-                                <circle cx="290" cy="42" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
-                                <line x1="240" y1="50" x2="240" y2="150" stroke="#6f1d32" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <div class="pronote-stats">
-                        <div class="stat"><span class="stat-label">Absences</span><span class="stat-value">0</span></div>
-                        <div class="stat"><span class="stat-label">Retards</span><span class="stat-value">0</span></div>
-                        <div class="stat"><span class="stat-label">Matières</span><span class="stat-value">8</span></div>
-                        <div class="stat"><span class="stat-label">Dernière note</span><span class="stat-value">18.5</span></div>
-                    </div>
+                    <div class="cyber-badge"><div class="cyber-badge-dot"></div>Protégé</div>
                 </div>
+                <div class="cyber-card-stats">
+                    <div class="cyber-card-stat"><strong>3 / 3</strong><span>Appareils protégés</span></div>
+                    <div class="cyber-card-stat"><strong id="threatCount">12</strong><span>Menaces bloquées · 7 j</span></div>
+                    <div class="cyber-card-stat"><strong>À jour</strong><span>Dernière analyse</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
 
-                <!-- ACTUALITÉS -->
-                <div class="card" onclick="openSheet(1)">
-                    <div class="card-header">
-                        <div class="card-title">
-                            <svg viewBox="0 0 24 24"><path d="M4 11h16v2H4zm0-4h16v2H4zm0 8h16v2H4z"/><circle cx="4" cy="11" r="2" fill="#6f1d32"/><circle cx="4" cy="7" r="2" fill="#6f1d32" opacity="0.5"/><circle cx="4" cy="15" r="2" fill="#6f1d32" opacity="0.5"/></svg>
-                            Actualités
-                        </div>
-                        <span class="card-link">Voir plus →</span>
-                    </div>
-                    
-                    <div class="news-content">
-                        <div class="news-image">
+<!-- HOME INDICATOR -->
+<button class="home-indicator" id="homeIndicator" aria-label="Ouvrir le panneau"></button>
+
+<!-- TOASTS -->
+<div class="toast-zone" id="toastZone"></div>
+
+<!-- ═══ BOTTOM SHEET ═══ -->
+<div class="bottom-sheet" id="bottomSheet">
+    <div class="sheet-handle-container" id="sheetHandle"><div class="sheet-handle"></div></div>
+    <div class="sheet-slides-wrapper" id="sheetWrapper">
+        <div class="sheet-slides-track" id="sheetTrack">
+
+            <!-- SLIDE 0 · BULLETIN -->
+            <div class="sheet-slide" id="slide-0"><div class="slide-inner">
+                <div class="sheet-title">Bulletin scolaire<span class="detail-period">Trimestre 3 · données de démonstration</span></div>
+                <div class="pronote-large-header">
+                    <div><div class="plh-label">Moyenne générale</div><div class="pronote-large-score">17.8<span>/20</span></div></div>
+                    <div class="plh-delta"><strong>+1.2 pts ce trimestre</strong><span>2ᵉ sur 32 élèves · objectif atteint</span></div>
+                </div>
+                <div class="grade-dashboard">
+                    <section class="grade-panel grade-table-panel">
+                        <div class="grade-panel-heading"><div class="sheet-subtitle">Dernières évaluations</div><span class="panel-caption">6 notes · moyenne 17.5</span></div>
+                        <table class="grades-table">
+                            <thead><tr><th>Matière</th><th>Note</th><th>Coeff.</th><th>Date</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Mathématiques</strong></td><td><span class="note-badge">18.5</span></td><td>5</td><td>12 juin</td></tr>
+                                <tr><td><strong>Physique-Chimie</strong></td><td><span class="note-badge">16.0</span></td><td>4</td><td>10 juin</td></tr>
+                                <tr><td><strong>Histoire-Géo.</strong></td><td><span class="note-badge">19.0</span></td><td>3</td><td>05 juin</td></tr>
+                                <tr><td><strong>Anglais LVA</strong></td><td><span class="note-badge">17.0</span></td><td>3</td><td>02 juin</td></tr>
+                                <tr><td><strong>SVT</strong></td><td><span class="note-badge">18.0</span></td><td>2</td><td>30 mai</td></tr>
+                                <tr><td><strong>Philosophie</strong></td><td><span class="note-badge">16.5</span></td><td>2</td><td>28 mai</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                    <aside class="grade-aside">
+                        <section class="grade-panel">
+                            <div class="grade-panel-heading"><h3>Prochaines évaluations</h3></div>
+                            <div class="grade-upcoming">
+                                <div class="grade-upcoming-item"><span class="grade-upcoming-date">18 juin</span><strong>Mathématiques · Intégrales</strong></div>
+                                <div class="grade-upcoming-item"><span class="grade-upcoming-date">20 juin</span><strong>Anglais · Expression orale</strong></div>
+                                <div class="grade-upcoming-item"><span class="grade-upcoming-date">24 juin</span><strong>SVT · Génétique</strong></div>
+                                <div class="grade-upcoming-item"><span class="grade-upcoming-date">26 juin</span><strong>Philosophie · Notion de liberté</strong></div>
+                                <div class="grade-upcoming-item"><span class="grade-upcoming-date">27 juin</span><strong>Remise du dossier de lecture</strong></div>
+                            </div>
+                        </section>
+                        <section class="grade-panel">
+                            <div class="grade-panel-heading"><h3>Points forts</h3><span class="panel-caption">Moyenne /20</span></div>
+                            <div class="grade-subject-progress">
+                                <div class="grade-progress-row"><span>Histoire-Géo.</span><div class="grade-progress-track"><span data-w="92%"></span></div><strong>18.3</strong></div>
+                                <div class="grade-progress-row"><span>Mathématiques</span><div class="grade-progress-track"><span data-w="89%"></span></div><strong>17.8</strong></div>
+                                <div class="grade-progress-row"><span>Langues</span><div class="grade-progress-track"><span data-w="85%"></span></div><strong>17.1</strong></div>
+                            </div>
+                            <p class="grade-comment-text">Appréciation : travail régulier et participation active. Continuer les efforts en sciences.</p>
+                            <div class="grade-attendance"><span><strong>100%</strong> assiduité</span><span><strong>9 / 10</strong> devoirs rendus</span></div>
+                        </section>
+                    </aside>
+                </div>
+            </div></div>
+
+            <!-- SLIDE 1 · ACTUS -->
+            <div class="sheet-slide" id="slide-1"><div class="slide-inner">
+                <div class="sheet-title">Actualités<span class="detail-period">Fil de l'établissement · mis à jour à 07:00</span></div>
+                <div class="news-layout">
+                    <article class="news-feature">
+                        <div class="news-hero-img">
                             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
                         </div>
-                        <div class="news-text">
-                            <div class="news-title">L'Union Européenne renforce sa cybersécurité</div>
-                            <div class="news-desc">Face à la montée des menaces, l'UE annonce de nouvelles mesures pour protéger ses citoyens...</div>
-                            <div class="news-meta"><div class="news-dot"></div>Il y a 2h</div>
+                        <div class="news-full-title">L'Union Européenne renforce sa cybersécurité</div>
+                        <div class="news-meta-large"><span>Par <strong>Jean Dupont</strong></span><span>Publié à 05:12 · Lecture 4 min</span></div>
+                        <div class="news-body">
+                            <p>L'Union européenne présente un plan commun pour mieux détecter et traiter les attaques visant les infrastructures critiques. Il prévoit des exercices partagés et un échange plus rapide des alertes entre pays.</p>
+                            <p>La cellule académique recommande aux établissements de vérifier leurs sauvegardes, leurs accès et leur procédure de signalement avant la fin du trimestre.</p>
                         </div>
-                    </div>
-                    <div class="news-briefs">
-                        <div class="news-brief">
-                            <span class="news-brief-label">Vie du lycée</span>
-                            <div class="news-brief-title">Les ateliers numériques ouvrent leurs inscriptions</div>
-                        </div>
-                        <div class="news-brief">
-                            <span class="news-brief-label">À retenir</span>
-                            <div class="news-brief-title">Conseils de classe : calendrier du trimestre</div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="column">
-                
-                <!-- EMPLOI DU TEMPS -->
-                <div class="card" onclick="openSheet(2)">
-                    <div class="card-header">
-                        <div class="card-title">
-                            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
-                            Emploi du temps
-                        </div>
-                        <span class="card-link">Voir l'EDT →</span>
-                    </div>
-
-                    <div class="schedule-list">
-                        <div class="schedule-item">
-                            <div class="schedule-time">08:00</div><div class="schedule-line"></div>
-                            <div class="schedule-details"><div class="schedule-subject">Mathématiques</div><div class="schedule-room">Salle 204</div></div>
-                        </div>
-                        <div class="schedule-item">
-                            <div class="schedule-time">10:00</div><div class="schedule-line" style="background: var(--olive)"></div>
-                            <div class="schedule-details"><div class="schedule-subject">Physique-Chimie</div><div class="schedule-room">Salle 112</div></div>
-                        </div>
-                        <div class="schedule-item">
-                            <div class="schedule-time">14:00</div><div class="schedule-line"></div>
-                            <div class="schedule-details"><div class="schedule-subject">Histoire-Géographie</div><div class="schedule-room">Salle 207</div></div>
-                        </div>
-                        <div class="schedule-item">
-                            <div class="schedule-time">16:00</div><div class="schedule-line" style="background: var(--olive)"></div>
-                            <div class="schedule-details"><div class="schedule-subject">Anglais LVA</div><div class="schedule-room">Salle 302</div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VEILLE CYBER -->
-                <div class="card cyber-card" onclick="openSheet(3)">
-                    <div class="cyber-card-top">
-                        <div class="cyber-left">
-                            <svg class="cyber-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>
-                            </svg>
-                            <div class="cyber-text"><h3>Veille Cyber</h3><p>Analyse terminée à 06:30</p></div>
-                        </div>
-                        <div class="cyber-badge"><div class="cyber-badge-dot"></div>Protégé</div>
-                    </div>
-                    <div class="cyber-card-stats">
-                        <div class="cyber-card-stat"><strong>3 / 3</strong><span>Appareils protégés</span></div>
-                        <div class="cyber-card-stat"><strong>12</strong><span>Menaces bloquées</span></div>
-                        <div class="cyber-card-stat"><strong>À jour</strong><span>Dernière analyse</span></div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="pagination">
-            <div class="page-dot active"></div>
-            <div class="page-dot"></div>
-        </div>
-    </div>
-
-    <!-- BOTTOM SHEET -->
-    <div class="bottom-sheet" id="bottomSheet">
-        <div class="sheet-handle-container" id="sheetHandle">
-            <div class="sheet-handle"></div>
-        </div>
-
-        <div class="sheet-slides-wrapper" id="sheetWrapper">
-            <div class="sheet-slides-track" id="sheetTrack">
-                <!-- SLIDE 0 -->
-                <div class="sheet-slide" id="slide-0">
-                <div class="slide-inner">
-                    <div class="sheet-title">
-                        Bulletin scolaire
-                        <span class="detail-period">Trimestre 3 · données de démonstration</span>
-                    </div>
-                    <div class="pronote-large-header">
-                        <div>
-                            <div style="font-size: 2vmin; color: var(--text-gray); font-weight: 600; margin-bottom: 0.5vh;">MOYENNE GÉNÉRALE</div>
-                            <div class="pronote-large-score">17.8<span>/20</span></div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-size: 2vmin; font-weight: 700; color: var(--olive);">+1.2 pts ce trimestre</div>
-                            <div style="font-size: 1.7vmin; color: var(--text-gray);">2e sur 32 élèves · objectif atteint</div>
-                        </div>
-                    </div>
-                    <div class="grade-dashboard">
-                        <section class="grade-panel grade-table-panel">
-                            <div class="grade-panel-heading">
-                                <div class="sheet-subtitle">Dernières évaluations</div>
-                                <span class="panel-caption">6 notes · moyenne 17.5</span>
-                            </div>
-                            <table class="grades-table">
-                                <thead>
-                                    <tr><th>Matière</th><th>Note</th><th>Coeff.</th><th>Date</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Mathématiques</strong></td><td><span class="note-badge">18.5</span></td><td>5</td><td>12 juin</td></tr>
-                                    <tr><td><strong>Physique-Chimie</strong></td><td><span class="note-badge">16.0</span></td><td>4</td><td>10 juin</td></tr>
-                                    <tr><td><strong>Histoire-Géo.</strong></td><td><span class="note-badge">19.0</span></td><td>3</td><td>05 juin</td></tr>
-                                    <tr><td><strong>Anglais LVA</strong></td><td><span class="note-badge">17.0</span></td><td>3</td><td>02 juin</td></tr>
-                                    <tr><td><strong>SVT</strong></td><td><span class="note-badge">18.0</span></td><td>2</td><td>30 mai</td></tr>
-                                    <tr><td><strong>Philosophie</strong></td><td><span class="note-badge">16.5</span></td><td>2</td><td>28 mai</td></tr>
-                                </tbody>
-                            </table>
+                    </article>
+                    <aside class="news-sidebar">
+                        <section class="news-side-card">
+                            <h3 class="news-side-title">À suivre aujourd'hui</h3>
+                            <div class="news-side-item"><span>Vie du lycée · 06:45</span><strong>Les ateliers numériques ouvrent leurs inscriptions</strong><small>12 places · CDI, mercredi</small></div>
+                            <div class="news-side-item"><span>Orientation · Hier</span><strong>Rencontre avec les anciens élèves vendredi</strong><small>Inscription avant le 19 juin</small></div>
+                            <div class="news-side-item"><span>Sciences · Hier</span><strong>Le club robotique présente son projet</strong><small>Exposition au foyer à 16:30</small></div>
                         </section>
-                        <aside class="grade-aside">
-                            <section class="grade-panel">
-                                <div class="grade-panel-heading"><h3>Prochaines évaluations</h3></div>
-                                <div class="grade-upcoming">
-                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">18 juin</span><strong>Mathématiques · Intégrales</strong></div>
-                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">20 juin</span><strong>Anglais · Expression orale</strong></div>
-                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">24 juin</span><strong>SVT · Génétique</strong></div>
-                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">26 juin</span><strong>Philosophie · Notion de liberté</strong></div>
-                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">27 juin</span><strong>Remise du dossier de lecture</strong></div>
-                                </div>
-                            </section>
-                            <section class="grade-panel">
-                                <div class="grade-panel-heading"><h3>Points forts</h3><span class="panel-caption">Moyenne /20</span></div>
-                                <div class="grade-subject-progress">
-                                    <div class="grade-progress-row"><span>Histoire-Géo.</span><div class="grade-progress-track"><span style="width:92%"></span></div><strong>18.3</strong></div>
-                                    <div class="grade-progress-row"><span>Mathématiques</span><div class="grade-progress-track"><span style="width:89%"></span></div><strong>17.8</strong></div>
-                                    <div class="grade-progress-row"><span>Langues</span><div class="grade-progress-track"><span style="width:85%"></span></div><strong>17.1</strong></div>
-                                </div>
-                                <p class="grade-comment-text" style="margin-top: 1vmin;">Appréciation : travail régulier et participation active. Continuer les efforts en sciences.</p>
-                                <div class="grade-attendance">
-                                    <span><strong>100%</strong> assiduité</span>
-                                    <span><strong>9 / 10</strong> devoirs rendus</span>
-                                </div>
-                            </section>
-                        </aside>
-                    </div>
+                        <section class="news-side-card">
+                            <h3 class="news-side-title">Les repères du dossier</h3>
+                            <div class="news-fact-grid">
+                                <div class="news-fact"><strong>27</strong><span>pays concernés</span></div>
+                                <div class="news-fact"><strong>3 axes</strong><span>prévention · partage · réponse</span></div>
+                            </div>
+                            <p class="news-source">Source de la simulation : veille numérique de l'établissement · 16 juin</p>
+                        </section>
+                    </aside>
                 </div>
-            </div>
+            </div></div>
 
-                <!-- SLIDE 1 -->
-                <div class="sheet-slide" id="slide-1">
-                <div class="slide-inner">
-                    <div class="sheet-title">
-                        Actualités
-                        <span class="detail-period">Fil de l'établissement · mis à jour à 07:00</span>
-                    </div>
-                    <div class="news-layout">
-                        <article class="news-feature">
-                            <div class="news-hero-img">
-                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-                            </div>
-                            <div class="news-full-title">L'Union Européenne renforce sa cybersécurité</div>
-                            <div class="news-meta-large">
-                                <span>Par <strong>Jean Dupont</strong></span>
-                                <span>Publié à 05:12 · Lecture 4 min</span>
-                            </div>
-                            <div class="news-body">
-                                <p>L'Union européenne présente un plan commun pour mieux détecter et traiter les attaques visant les infrastructures critiques. Il prévoit des exercices partagés et un échange plus rapide des alertes entre pays.</p>
-                                <p>La cellule académique recommande aux établissements de vérifier leurs sauvegardes, leurs accès et leur procédure de signalement avant la fin du trimestre.</p>
-                            </div>
-                        </article>
-                        <aside class="news-sidebar">
-                            <section class="news-side-card">
-                                <h3 class="news-side-title">À suivre aujourd'hui</h3>
-                                <div class="news-side-item">
-                                    <span>Vie du lycée · 06:45</span>
-                                    <strong>Les ateliers numériques ouvrent leurs inscriptions</strong>
-                                    <small>12 places · CDI, mercredi</small>
-                                </div>
-                                <div class="news-side-item">
-                                    <span>Orientation · Hier</span>
-                                    <strong>Rencontre avec les anciens élèves vendredi</strong>
-                                    <small>Inscription avant le 19 juin</small>
-                                </div>
-                                <div class="news-side-item">
-                                    <span>Sciences · Hier</span>
-                                    <strong>Le club robotique présente son projet</strong>
-                                    <small>Exposition au foyer à 16:30</small>
-                                </div>
-                            </section>
-                            <section class="news-side-card">
-                                <h3 class="news-side-title">Les repères du dossier</h3>
-                                <div class="news-fact-grid">
-                                    <div class="news-fact"><strong>27</strong><span>pays concernés</span></div>
-                                    <div class="news-fact"><strong>3 axes</strong><span>prévention · partage · réponse</span></div>
-                                </div>
-                                <p class="news-source">Source de la simulation : veille numérique de l'établissement · 16 juin</p>
-                            </section>
-                        </aside>
-                    </div>
+            <!-- SLIDE 2 · EDT -->
+            <div class="sheet-slide" id="slide-2"><div class="slide-inner">
+                <div class="sheet-title">Emploi du temps<span class="detail-period">Lundi 16 juin · semaine 25</span></div>
+                <div class="schedule-day-header">
+                    <div class="sheet-subtitle">Une journée bien organisée</div>
+                    <span class="schedule-day-tag">5 cours · prochain cours dans 60 min</span>
                 </div>
-            </div>
-
-                <!-- SLIDE 2 -->
-                <div class="sheet-slide" id="slide-2">
-                <div class="slide-inner">
-                    <div class="sheet-title">
-                        Emploi du temps
-                        <span class="detail-period">Lundi 16 juin · semaine 25</span>
-                    </div>
-                    <div class="schedule-day-header">
-                        <div class="sheet-subtitle">Une journée bien organisée</div>
-                        <span class="schedule-day-tag">5 cours · prochain cours dans 60 min</span>
-                    </div>
-                    <div class="schedule-sheet-layout">
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-time">08:00<span>10:00</span></div>
-                                <div class="timeline-content">
-                                    <h3>Mathématiques <span>(Salle 204)</span></h3>
-                                    <p>M. Dupont · Chapitre 12 : intégrales et applications</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-time">10:15<span>12:15</span></div>
-                                <div class="timeline-content" style="border-left-color: var(--olive);">
-                                    <h3>Physique-Chimie <span>(Salle 112)</span></h3>
-                                    <p>Mme Martin · TP dosage acido-basique · blouse obligatoire</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item timeline-break">
-                                <div class="timeline-time">12:15<span>13:30</span></div>
-                                <div class="timeline-content">
-                                    <h3>Pause déjeuner <span>(Restaurant scolaire)</span></h3>
-                                    <p>Service jusqu'à 13:15 · reprise des cours à 13:30</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-time">13:30<span>15:00</span></div>
-                                <div class="timeline-content" style="border-left-color: var(--olive);">
-                                    <h3>Anglais LVA <span>(Salle 302)</span></h3>
-                                    <p>Mme Clark · Préparation à l'expression orale</p>
-                                </div>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-time">15:15<span>17:00</span></div>
-                                <div class="timeline-content">
-                                    <h3>Histoire-Géographie <span>(Salle 207)</span></h3>
-                                    <p>Mme Leclerc · Étude de documents : l'Union européenne</p>
-                                </div>
-                            </div>
+                <div class="schedule-sheet-layout">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">08:00<span>10:00</span></div>
+                            <div class="timeline-content"><h3>Mathématiques <span>· Salle 204</span></h3><p>M. Dupont · Chapitre 12 : intégrales et applications</p></div>
                         </div>
-                        <aside class="schedule-sidebar">
-                            <section class="schedule-side-card">
-                                <h3>À préparer</h3>
-                                <div class="schedule-task"><time>Pour demain</time><span>Exercices 4 à 8 · chapitre 12 de mathématiques</span></div>
-                                <div class="schedule-task"><time>Jeudi 20</time><span>Préparer le sujet d'expression orale en anglais</span></div>
-                                <div class="schedule-task"><time>Rappel</time><span>Blouse de laboratoire pour le TP de physique</span></div>
-                                <div class="schedule-task"><time>À rendre</time><span>Autorisation de sortie pour la visite au musée</span></div>
-                                <div class="schedule-task"><time>Mercredi</time><span>Réserver un créneau au CDI pour le dossier de lecture</span></div>
-                            </section>
-                            <section class="schedule-side-card">
-                                <h3>Repères pratiques</h3>
-                                <div class="schedule-task"><time>12:15</time><span>Déjeuner · menu affiché au restaurant scolaire</span></div>
-                                <div class="schedule-task"><time>16:00</time><span>Fin des cours · sortie côté cour principale</span></div>
-                                <div class="schedule-task"><time>CDI</time><span>Ouvert jusqu'à 17:30 · salle de travail disponible</span></div>
-                                <div class="schedule-task"><time>Réseau</time><span>Wi-Fi élèves disponible dans le bâtiment B</span></div>
-                            </section>
-                        </aside>
-                    </div>
-                </div>
-            </div>
-
-                <!-- SLIDE 3 -->
-                <div class="sheet-slide" id="slide-3">
-                <div class="slide-inner">
-                    <div class="sheet-title">
-                        Centre de sécurité
-                        <span class="detail-period">Réseau de l'établissement · synchronisé à 06:30</span>
-                    </div>
-                    <div class="cyber-status-large">
-                        <div class="cyber-status-icon">
-                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                        <div class="timeline-item">
+                            <div class="timeline-time">10:15<span>12:15</span></div>
+                            <div class="timeline-content" style="border-left-color:var(--olive)"><h3>Physique-Chimie <span>· Salle 112</span></h3><p>Mme Martin · TP dosage acido-basique · blouse obligatoire</p></div>
                         </div>
-                        <div class="cyber-status-text">
-                            <h2>Protection active sur tous vos appareils</h2>
-                            <p>Aucune action requise · prochaine vérification automatique à 12:00</p>
+                        <div class="timeline-item timeline-break">
+                            <div class="timeline-time">12:15<span>13:30</span></div>
+                            <div class="timeline-content"><h3>Pause déjeuner <span>· Restaurant</span></h3><p>Service jusqu'à 13:15 · reprise des cours à 13:30</p></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">13:30<span>15:00</span></div>
+                            <div class="timeline-content" style="border-left-color:var(--olive)"><h3>Anglais LVA <span>· Salle 302</span></h3><p>Mme Clark · Préparation à l'expression orale</p></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">15:15<span>17:00</span></div>
+                            <div class="timeline-content"><h3>Histoire-Géographie <span>· Salle 207</span></h3><p>Mme Leclerc · Étude de documents : l'Union européenne</p></div>
                         </div>
                     </div>
-                    <div class="security-metrics">
-                        <div class="security-metric"><strong>3 / 3</strong><span>Appareils protégés</span></div>
-                        <div class="security-metric"><strong>98 / 100</strong><span>Indice de sécurité</span></div>
-                        <div class="security-metric"><strong>12</strong><span>Menaces bloquées · 7 j</span></div>
-                        <div class="security-metric"><strong>À jour</strong><span>Dernière analyse · 06:30</span></div>
-                    </div>
-                    <div class="security-layout">
+                    <aside class="schedule-sidebar">
+                        <section class="schedule-side-card">
+                            <h3>À préparer</h3>
+                            <div class="schedule-task"><time>Pour demain</time><span>Exercices 4 à 8 · chapitre 12 de maths</span></div>
+                            <div class="schedule-task"><time>Jeudi 20</time><span>Préparer le sujet d'expression orale</span></div>
+                            <div class="schedule-task"><time>Rappel</time><span>Blouse pour le TP de physique</span></div>
+                            <div class="schedule-task"><time>À rendre</time><span>Autorisation sortie musée</span></div>
+                            <div class="schedule-task"><time>Mercredi</time><span>Créneau CDI · dossier de lecture</span></div>
+                        </section>
+                        <section class="schedule-side-card">
+                            <h3>Repères pratiques</h3>
+                            <div class="schedule-task"><time>12:15</time><span>Déjeuner · menu au restaurant</span></div>
+                            <div class="schedule-task"><time>16:00</time><span>Fin des cours · cour principale</span></div>
+                            <div class="schedule-task"><time>CDI</time><span>Ouvert jusqu'à 17:30</span></div>
+                            <div class="schedule-task"><time>Réseau</time><span>Wi-Fi élèves · bâtiment B</span></div>
+                        </section>
+                    </aside>
+                </div>
+            </div></div>
+
+            <!-- SLIDE 3 · SÉCURITÉ -->
+            <div class="sheet-slide" id="slide-3"><div class="slide-inner">
+                <div class="sheet-title">Centre de sécurité<span class="detail-period">Réseau de l'établissement · synchro 06:30</span></div>
+                <div class="cyber-status-large">
+                    <div class="cyber-status-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10" fill="none" stroke="#f4efe9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    <div class="cyber-status-text"><h2>Protection active sur tous vos appareils</h2><p>Aucune action requise · prochaine vérification automatique à 12:00</p></div>
+                </div>
+                <div class="security-metrics">
+                    <div class="security-metric"><strong>3 / 3</strong><span>Appareils protégés</span></div>
+                    <div class="security-metric"><strong>98 / 100</strong><span>Indice de sécurité</span></div>
+                    <div class="security-metric"><strong>12</strong><span>Menaces bloquées · 7 j</span></div>
+                    <div class="security-metric"><strong>À jour</strong><span>Dernière analyse · 06:30</span></div>
+                </div>
+                <div class="security-layout">
+                    <section class="security-panel">
+                        <h3>Activité récente</h3>
+                        <div class="cyber-logs">
+                            <div class="log-item success"><span><strong>06:30</strong> · Signatures antivirus mises à jour</span><em>Effectué</em></div>
+                            <div class="log-item success"><span><strong>06:18</strong> · Analyse complète du poste terminée</span><em>Sain</em></div>
+                            <div class="log-item warning"><span><strong>04:12</strong> · Connexion inhabituelle bloquée</span><em>Bloqué</em></div>
+                            <div class="log-item success"><span><strong>02:48</strong> · Courriel suspect placé en quarantaine</span><em>Filtré</em></div>
+                            <div class="log-item success"><span><strong>Hier 22:16</strong> · Sauvegarde chiffrée vérifiée</span><em>Vérifié</em></div>
+                        </div>
+                    </section>
+                    <aside class="security-aside">
                         <section class="security-panel">
-                            <h3>Activité récente</h3>
-                            <div class="cyber-logs">
-                                <div class="log-item success"><span><strong>06:30</strong> · Signatures antivirus mises à jour</span><span style="color: #4a5147; font-weight: 700;">Effectué</span></div>
-                                <div class="log-item success"><span><strong>06:18</strong> · Analyse complète du poste terminée</span><span style="color: #4a5147; font-weight: 700;">Sain</span></div>
-                                <div class="log-item warning"><span><strong>04:12</strong> · Connexion inhabituelle bloquée</span><span style="color: #9a6b0a; font-weight: 700;">Bloqué</span></div>
-                                <div class="log-item success"><span><strong>02:48</strong> · Courriel suspect placé en quarantaine</span><span style="color: #4a5147; font-weight: 700;">Filtré</span></div>
-                                <div class="log-item success"><span><strong>Hier 22:16</strong> · Sauvegarde chiffrée vérifiée</span><span style="color: #4a5147; font-weight: 700;">Vérifié</span></div>
+                            <h3>Protections actives</h3>
+                            <div class="security-controls">
+                                <div class="security-control"><span>Antivirus en temps réel</span><span>Actif</span></div>
+                                <div class="security-control"><span>Pare-feu réseau</span><span>Actif</span></div>
+                                <div class="security-control"><span>Filtrage des courriels</span><span>Actif</span></div>
+                                <div class="security-control"><span>Authentification renforcée</span><span>Activée</span></div>
                             </div>
                         </section>
-                        <aside class="security-aside">
-                            <section class="security-panel">
-                                <h3>Protections actives</h3>
-                                <div class="security-controls">
-                                    <div class="security-control"><span>Antivirus en temps réel</span><span>Actif</span></div>
-                                    <div class="security-control"><span>Pare-feu réseau</span><span>Actif</span></div>
-                                    <div class="security-control"><span>Filtrage des courriels</span><span>Actif</span></div>
-                                    <div class="security-control"><span>Authentification renforcée</span><span>Activée</span></div>
-                                </div>
-                            </section>
-                            <section class="security-panel">
-                                <h3>Appareils surveillés</h3>
-                                <div class="security-controls">
-                                    <div class="security-control"><span>Ordinateur portable</span><span>En ligne</span></div>
-                                    <div class="security-control"><span>Tablette</span><span>En ligne</span></div>
-                                    <div class="security-control"><span>Téléphone</span><span>En ligne</span></div>
-                                </div>
-                            </section>
-                        </aside>
-                    </div>
+                        <section class="security-panel">
+                            <h3>Appareils surveillés</h3>
+                            <div class="security-controls">
+                                <div class="security-control"><span>Ordinateur portable</span><span>En ligne</span></div>
+                                <div class="security-control"><span>Tablette</span><span>En ligne</span></div>
+                                <div class="security-control"><span>Téléphone</span><span>En ligne</span></div>
+                            </div>
+                        </section>
+                    </aside>
                 </div>
-            </div>
-            </div>
-        </div>
-        <div class="sheet-pagination" id="sheetPagination" role="status" aria-live="polite" aria-label="Page 1 sur 4">
-            <span class="sheet-page-indicator active"></span>
-            <span class="sheet-page-indicator"></span>
-            <span class="sheet-page-indicator"></span>
-            <span class="sheet-page-indicator"></span>
+            </div></div>
         </div>
     </div>
+    <div class="sheet-pagination" id="sheetPagination" role="status" aria-live="polite" aria-label="Page 1 sur 4">
+        <span class="sheet-page-indicator active"></span><span class="sheet-page-indicator"></span>
+        <span class="sheet-page-indicator"></span><span class="sheet-page-indicator"></span>
+    </div>
+</div>
 
-    <script>
-        const bottomSheet = document.getElementById('bottomSheet');
-        const sheetHandle = document.getElementById('sheetHandle');
-        const wrapper = document.getElementById('sheetWrapper');
-        const track = document.getElementById('sheetTrack');
-        const sheetPagination = document.getElementById('sheetPagination');
-        const body = document.body;
-        const mainDashboard = document.getElementById('mainDashboard');
-        
-        const totalSlides = track.children.length;
-        const carouselTransition = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            ? 'transform 0.01ms linear'
-            : 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)';
-        let currentSlideIndex = 0;
-        
-        let startY = 0;
-        let currentY = 0;
-        let isDragging = false;
-        let sheetHeight = window.innerHeight;
-        let isSlideDragging = false;
-        let dragStartX = 0;
-        let lastDragX = 0;
-        let lastDragTime = 0;
-        let dragVelocity = 0;
+<script>
+/* ═══ RÉFÉRENCES ═══ */
+const $=id=>document.getElementById(id);
+const bottomSheet=$('bottomSheet'),sheetHandle=$('sheetHandle'),wrapper=$('sheetWrapper'),
+      track=$('sheetTrack'),sheetPagination=$('sheetPagination'),mainDashboard=$('mainDashboard'),
+      toastZone=$('toastZone');
+const body=document.body;
+const totalSlides=track.children.length;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const carouselTransition=reduced?'transform 0.01ms linear':'transform 0.52s cubic-bezier(0.22,1,0.36,1)';
+let currentSlideIndex=0,startY=0,currentY=0,isDragging=false,sheetHeight=window.innerHeight;
+let isSlideDragging=false,dragStartX=0,lastDragX=0,lastDragTime=0,dragVelocity=0;
+window.addEventListener('resize',()=>{sheetHeight=window.innerHeight});
 
-        // Mise à jour de sheetHeight au resize et orientation change
-        window.addEventListener('resize', () => { sheetHeight = window.innerHeight; });
+/* ═══ HORLOGE LIVE ═══ */
+const DAYS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+function tick(){
+    const n=new Date(),h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0'),s=n.getSeconds();
+    $('clock').innerHTML=h+'<span class="colon">:</span>'+m;
+    $('dateLabel').textContent=DAYS[n.getDay()]+' '+n.getDate()+' '+MONTHS[n.getMonth()];
+    const hr=n.getHours();
+    $('greeting').textContent=hr<5?'Bonne nuit.':hr<12?'Bonjour.':hr<18?'Bon après-midi.':'Bonsoir.';
+    $('secLabel').textContent='synchronisé · '+String(s).padStart(2,'0')+' s';
+}
+tick();setInterval(tick,1000);
 
-        function openSheet(index) {
-            currentSlideIndex = Math.max(0, Math.min(index, totalSlides - 1));
-            updateCarouselPosition(true);
-            body.classList.add('sheet-open');
-            // Part d'un border-radius pour simuler l'expansion depuis la carte
-            bottomSheet.style.transition = 'none';
-            bottomSheet.style.transform = 'translateY(100%)';
-            bottomSheet.style.borderRadius = '20px';
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    bottomSheet.style.transition = 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.52s cubic-bezier(0.22, 1, 0.36, 1)';
-                    bottomSheet.style.transform = 'translateY(0)';
-                    bottomSheet.style.borderRadius = '0px';
-                });
-            });
-        }
+/* ═══ BATTERIE SIMULÉE ═══ */
+let batt=82;
+setInterval(()=>{batt=Math.max(24,batt-(Math.random()<.3?1:0));$('battFill').style.width=batt+'%'},20000);
+$('battFill').style.width=batt+'%';
 
-        function updateCarouselPosition(instant = false) {
-            track.style.transition = instant ? 'none' : carouselTransition;
-            track.style.transform = `translate3d(-${currentSlideIndex * (100 / totalSlides)}%, 0, 0)`;
-            updatePagination();
-            if (instant) {
-                requestAnimationFrame(() => { track.style.transition = carouselTransition; });
-            }
-        }
+/* ═══ COMPTEUR ANIMÉ (moyenne) ═══ */
+function countUp(el,target,dec,dur,delay){
+    setTimeout(()=>{
+        const t0=performance.now();
+        (function step(t){
+            const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
+            el.textContent=(target*e).toFixed(dec);
+            if(p<1)requestAnimationFrame(step);
+        })(t0);
+    },delay);
+}
+countUp($('avgScore'),17.8,1,1500,500);
 
-        function updatePagination() {
-            const indicators = sheetPagination.querySelectorAll('.sheet-page-indicator');
-            indicators.forEach((indicator, index) => {
-                indicator.classList.toggle('active', index === currentSlideIndex);
-            });
-            sheetPagination.setAttribute('aria-label', `Page ${currentSlideIndex + 1} sur ${totalSlides}`);
-        }
+/* ═══ ANIMATIONS D'ENTRÉE CARTE PRONOTE ═══ */
+window.addEventListener('load',()=>{
+    setTimeout(()=>{$('avgBar').style.width='89%'},450);
+    const line=$('chartLine');
+    requestAnimationFrame(()=>{line.style.transition='stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1) .6s';line.style.strokeDashoffset='0'});
+    setTimeout(()=>{$('chartArea').style.opacity='1'},1300);
+    document.querySelectorAll('.chart-dot').forEach((d,i)=>setTimeout(()=>d.classList.add('on'),900+i*280));
+    setTimeout(()=>$('chartTip').classList.add('on'),1700);
+});
 
-        function changeSlide(direction) {
-            currentSlideIndex = Math.max(0, Math.min(currentSlideIndex + direction, totalSlides - 1));
-            updateCarouselPosition();
-        }
+/* barres de progression des matières (ouverture sheet) */
+function animateSubjectBars(){
+    document.querySelectorAll('.grade-progress-track span').forEach(sp=>{sp.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.style.width=sp.dataset.w}))});
+}
 
-        // Fermeture au clavier (Escape)
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && body.classList.contains('sheet-open')) closeSheet();
-        });
+/* ═══ TOASTS SIMULÉS (autonomie OS) ═══ */
+const TOASTS=[
+    {app:'Pronote',ico:'bdx',svg:'<svg viewBox="0 0 24 24"><path d="M4 10h3v12H4zM10.5 6h3v16h-3zM17 3h3v19h-3z"/></svg>',msg:'Nouvelle note publiée : Maths 18.5/20'},
+    {app:'Sécurité',ico:'olv',svg:'<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',msg:'Analyse planifiée terminée · aucune menace'},
+    {app:'Emploi du temps',ico:'olv',svg:'<svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>',msg:'Rappel : blouse de labo demoir à 10:15'},
+    {app:'Système',ico:'bdx',svg:'<svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg>',msg:'Sauvegarde chiffrée effectuée avec succès'},
+    {app:'Sécurité',ico:'olv',svg:'<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',msg:'Tentative de phishing bloquée automatiquement'}
+];
+let toastIdx=0;
+function showToast(){
+    const t=TOASTS[toastIdx++%TOASTS.length];
+    const el=document.createElement('div');
+    el.className='toast';
+    el.innerHTML='<div class="toast-ico '+t.ico+'">'+t.svg+'</div><div class="toast-body"><div class="toast-app">'+t.app+'</div><div class="toast-msg">'+t.msg+'</div></div><div class="toast-time">à l\'instant</div>';
+    toastZone.appendChild(el);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+    setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),600)},4600);
+}
+setTimeout(showToast,6000);
+setInterval(showToast,38000);
 
-        sheetHandle.addEventListener('touchstart', (e) => {
-            startY = e.touches[0].clientY;
-            currentY = startY;
-            isDragging = true;
-            bottomSheet.style.transition = 'none';
-            mainDashboard.style.transition = 'none';
-        }, { passive: true });
+/* ═══ COMPTEUR MENACES ═══ */
+setInterval(()=>{
+    if(Math.random()<.4){
+        const el=$('threatCount'),v=parseInt(el.textContent)+1;
+        el.textContent=v;setTimeout(()=>{el.textContent=Math.max(12,v-1)},30000);
+    }
+},45000);
 
-        sheetHandle.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            currentY = e.touches[0].clientY;
-            let deltaY = currentY - startY;
-            if (deltaY < 0) deltaY = 0;
-            bottomSheet.style.transform = `translateY(${deltaY}px)`;
-            const progress = deltaY / sheetHeight;
-            bottomSheet.style.borderRadius = `${progress * 40}px`;
-            mainDashboard.style.transform = `scale(${0.92 + (progress * 0.08)})`;
-            mainDashboard.style.filter = `blur(${Math.max(0, 15 - (progress * 15))}px)`;
-            mainDashboard.style.opacity = 0.4 + (progress * 0.6);
-        }, { passive: true });
+/* ═══ BOTTOM SHEET ═══ */
+function openSheet(index){
+    currentSlideIndex=Math.max(0,Math.min(index,totalSlides-1));
+    updateCarouselPosition(true);
+    if(index===0)animateSubjectBars();
+    body.classList.add('sheet-open');
+    bottomSheet.style.transition='none';
+    bottomSheet.style.transform='translateY(100%)';
+    bottomSheet.style.borderRadius='20px';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        bottomSheet.style.transition='transform 0.52s cubic-bezier(0.22,1,0.36,1), border-radius 0.52s cubic-bezier(0.22,1,0.36,1)';
+        bottomSheet.style.transform='translateY(0)';
+        bottomSheet.style.borderRadius='0px';
+    }));
+}
+function closeSheet(){
+    body.classList.remove('sheet-open');
+    bottomSheet.style.transition='transform 0.42s var(--apple), border-radius 0.42s ease';
+    bottomSheet.style.transform='translateY(100%)';
+    bottomSheet.style.borderRadius='20px';
+    mainDashboard.style.transition='transform 0.42s var(--apple), filter 0.38s ease, opacity 0.38s ease';
+    mainDashboard.style.transform='scale(1)';mainDashboard.style.filter='blur(0px)';mainDashboard.style.opacity='1';
+}
+function updateCarouselPosition(instant=false){
+    track.style.transition=instant?'none':carouselTransition;
+    track.style.transform='translate3d(-'+currentSlideIndex*(100/totalSlides)+'%,0,0)';
+    updatePagination();
+    if(instant)requestAnimationFrame(()=>{track.style.transition=carouselTransition});
+}
+function updatePagination(){
+    sheetPagination.querySelectorAll('.sheet-page-indicator').forEach((ind,i)=>ind.classList.toggle('active',i===currentSlideIndex));
+    sheetPagination.setAttribute('aria-label','Page '+(currentSlideIndex+1)+' sur '+totalSlides);
+}
+function changeSlide(dir){
+    currentSlideIndex=Math.max(0,Math.min(currentSlideIndex+dir,totalSlides-1));
+    if(currentSlideIndex===0)animateSubjectBars();
+    updateCarouselPosition();
+}
 
-        sheetHandle.addEventListener('touchend', () => {
-            if (!isDragging) return;
-            isDragging = false;
-            const deltaY = currentY - startY;
-            bottomSheet.style.transition = 'transform 0.4s var(--apple-ease), border-radius 0.4s ease';
-            mainDashboard.style.transition = 'transform 0.4s var(--apple-ease), filter 0.45s ease 0.05s, opacity 0.4s ease';
-            if (deltaY > sheetHeight * 0.2) {
-                closeSheet();
-            } else {
-                bottomSheet.style.transform = 'translateY(0)';
-                bottomSheet.style.borderRadius = '0px';
-                mainDashboard.style.transform = 'scale(0.92)';
-                mainDashboard.style.filter = 'blur(15px)';
-                mainDashboard.style.opacity = '0.4';
-            }
-        });
+/* drag de fermeture (poignée) */
+sheetHandle.addEventListener('touchstart',e=>{
+    startY=e.touches[0].clientY;currentY=startY;isDragging=true;
+    bottomSheet.style.transition='none';mainDashboard.style.transition='none';
+},{passive:true});
+sheetHandle.addEventListener('touchmove',e=>{
+    if(!isDragging)return;
+    currentY=e.touches[0].clientY;
+    let d=currentY-startY;if(d<0)d=0;
+    bottomSheet.style.transform='translateY('+d+'px)';
+    const p=d/sheetHeight;
+    bottomSheet.style.borderRadius=(p*40)+'px';
+    mainDashboard.style.transform='scale('+(0.92+p*0.08)+')';
+    mainDashboard.style.filter='blur('+Math.max(0,15-p*15)+'px)';
+    mainDashboard.style.opacity=0.4+p*0.6;
+},{passive:true});
+sheetHandle.addEventListener('touchend',()=>{
+    if(!isDragging)return;isDragging=false;
+    const d=currentY-startY;
+    bottomSheet.style.transition='transform 0.4s var(--apple), border-radius 0.4s ease';
+    mainDashboard.style.transition='transform 0.4s var(--apple), filter 0.45s ease 0.05s, opacity 0.4s ease';
+    if(d>sheetHeight*0.2){closeSheet()}
+    else{
+        bottomSheet.style.transform='translateY(0)';bottomSheet.style.borderRadius='0px';
+        mainDashboard.style.transform='scale(0.92)';mainDashboard.style.filter='blur(15px)';mainDashboard.style.opacity='0.4';
+    }
+});
+/* clic sur la poignée = fermer aussi */
+sheetHandle.addEventListener('click',()=>{if(body.classList.contains('sheet-open'))closeSheet()});
 
-        function closeSheet() {
-            body.classList.remove('sheet-open');
-            bottomSheet.style.transition = 'transform 0.42s var(--apple-ease), border-radius 0.42s ease';
-            bottomSheet.style.transform = 'translateY(100%)';
-            bottomSheet.style.borderRadius = '20px';
-            mainDashboard.style.transition = 'transform 0.42s var(--apple-ease), filter 0.38s ease, opacity 0.38s ease';
-            mainDashboard.style.transform = 'scale(1)';
-            mainDashboard.style.filter = 'blur(0px)';
-            mainDashboard.style.opacity = '1';
-        }
+/* carrousel pointer */
+wrapper.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    isSlideDragging=true;dragStartX=e.clientX;lastDragX=e.clientX;lastDragTime=performance.now();dragVelocity=0;
+    track.style.transition='none';wrapper.setPointerCapture(e.pointerId);
+});
+wrapper.addEventListener('pointermove',e=>{
+    if(!isSlideDragging)return;
+    const dX=e.clientX-dragStartX,now=performance.now();
+    dragVelocity=(e.clientX-lastDragX)/Math.max(now-lastDragTime,1);
+    lastDragX=e.clientX;lastDragTime=now;
+    const atFirst=currentSlideIndex===0&&dX>0,atLast=currentSlideIndex===totalSlides-1&&dX<0;
+    track.style.transform='translate3d(calc(-'+(currentSlideIndex*(100/totalSlides))+'% + '+(atFirst||atLast?dX*0.22:dX)+'px),0,0)';
+});
+function finishSlideDrag(e,cancelled=false){
+    if(!isSlideDragging)return;isSlideDragging=false;
+    const dX=e.clientX-dragStartX,th=Math.min(100,Math.max(48,wrapper.clientWidth*0.14));
+    if(!cancelled&&(Math.abs(dX)>th||Math.abs(dragVelocity)>0.55)){changeSlide(dX<0?1:-1);return}
+    updateCarouselPosition();
+}
+wrapper.addEventListener('pointerup',e=>finishSlideDrag(e));
+wrapper.addEventListener('pointercancel',e=>finishSlideDrag(e,true));
 
-        function renderDragOffset(offset) {
-            track.style.transform = `translate3d(calc(-${currentSlideIndex * (100 / totalSlides)}% + ${offset}px), 0, 0)`;
-        }
+/* verrouillage du scroll global */
+document.addEventListener('touchmove',e=>{
+    const inSlide=e.target.closest('.slide-inner'),inHandle=e.target.closest('.sheet-handle-container');
+    if(!inSlide&&!inHandle)e.preventDefault();
+},{passive:false});
 
-        wrapper.addEventListener('pointerdown', (e) => {
-            if (e.pointerType === 'mouse' && e.button !== 0) return;
-            isSlideDragging = true;
-            dragStartX = e.clientX;
-            lastDragX = e.clientX;
-            lastDragTime = performance.now();
-            dragVelocity = 0;
-            track.style.transition = 'none';
-            wrapper.setPointerCapture(e.pointerId);
-        });
+/* clavier */
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&body.classList.contains('sheet-open'))closeSheet();
+    if(body.classList.contains('sheet-open')){
+        if(e.key==='ArrowRight')changeSlide(1);
+        if(e.key==='ArrowLeft')changeSlide(-1);
+    }
+});
 
-        wrapper.addEventListener('pointermove', (e) => {
-            if (!isSlideDragging) return;
-            const deltaX = e.clientX - dragStartX;
-            const now = performance.now();
-            dragVelocity = (e.clientX - lastDragX) / Math.max(now - lastDragTime, 1);
-            lastDragX = e.clientX;
-            lastDragTime = now;
-            const atFirstSlide = currentSlideIndex === 0 && deltaX > 0;
-            const atLastSlide = currentSlideIndex === totalSlides - 1 && deltaX < 0;
-            renderDragOffset(atFirstSlide || atLastSlide ? deltaX * 0.22 : deltaX);
-        });
+/* home indicator ouvre le bulletin */
+$('homeIndicator').addEventListener('click',()=>openSheet(0));
 
-        function finishSlideDrag(e, cancelled = false) {
-            if (!isSlideDragging) return;
-            isSlideDragging = false;
-            const deltaX = e.clientX - dragStartX;
-            const threshold = Math.min(100, Math.max(48, wrapper.clientWidth * 0.14));
-            if (!cancelled && (Math.abs(deltaX) > threshold || Math.abs(dragVelocity) > 0.55)) {
-                changeSlide(deltaX < 0 || (Math.abs(deltaX) <= threshold && dragVelocity < 0) ? 1 : -1);
-                return;
-            }
-            updateCarouselPosition();
-        }
-
-        wrapper.addEventListener('pointerup', (e) => finishSlideDrag(e));
-        wrapper.addEventListener('pointercancel', (e) => finishSlideDrag(e, true));
-
-        // Scroll vertical dans les slides, swipe horizontal sur le wrapper
-        document.addEventListener('touchmove', function(e) {
-            const inSlide = e.target.closest('.slide-inner');
-            const inHandle = e.target.closest('.sheet-handle-container');
-            if (!inSlide && !inHandle) e.preventDefault();
-        }, { passive: false });
-
-    </script>
+/* double-tap sur le dashboard = ouvrir le sheet du prochain cours (fun OS) */
+let lastTap=0;
+mainDashboard.addEventListener('click',e=>{
+    if(e.target.closest('.card'))return;
+    const now=Date.now();
+    if(now-lastTap<320)openSheet(2);
+    lastTap=now;
+});
+</script>
 </body>
 </html>
