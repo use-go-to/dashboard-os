@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Dashboard OS - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4efe9;
+            --card-bg: rgba(255, 255, 255, 0.65);
+            --bordeaux: #6f1d32;
+            --bordeaux-light: #e6d3d7;
+            --text-dark: #1a1a1a;
+            --text-gray: rgba(0,0,0,0.45);
+            --olive: #4a5147;
+            --white: #ffffff;
+            --radius: 2.5vmin;
+            --sheet-radius: 20px;
+            --font-main: 'Inter', sans-serif;
+            --apple-ease: cubic-bezier(0.32, 0.72, 0, 1);
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html {
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-feature-settings: "kern" 1;
+        }
+
+        /* VERROUILLAGE TOTAL DU SCROLL */
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            position: fixed;
+        }
+
+        /* BACKGROUND SHAPES */
+        .bg-shape { position: absolute; z-index: -1; border-radius: 50%; }
+        .bg-shape-1 { width: 90vmin; height: 90vmin; background: var(--bordeaux); top: -35vmin; right: -15vmin; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; opacity: 0.95; }
+        .bg-shape-2 { width: 70vmin; height: 70vmin; background: var(--olive); bottom: -30vmin; right: -10vmin; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; opacity: 0.9; }
+        .bg-shape-3 { width: 50vmin; height: 50vmin; background: #e0d7cd; bottom: -20vmin; left: -10vmin; border-radius: 50%; opacity: 0.5; }
+
+        /* DASHBOARD PRINCIPAL */
+        .dashboard {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            padding: 2vmin 3vmin;
+            position: relative; z-index: 10;
+            transition: transform 0.5s var(--apple-ease), filter 0.5s var(--apple-ease), opacity 0.5s var(--apple-ease);
+            transform-origin: center center;
+        }
+
+        body.sheet-open .dashboard {
+            transform: scale(0.92);
+            filter: blur(15px);
+            opacity: 0.4;
+            pointer-events: none;
+            transition: transform 0.52s var(--spring), filter 0.48s ease 0.05s, opacity 0.48s ease;
+        }
+
+        /* EN-TÊTE */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 15vh; flex-shrink: 0; padding: 0 2vmin;
+        }
+        .header-left { display: flex; align-items: center; gap: 3vmin; }
+        .time { font-size: 8vmin; font-weight: 700; color: var(--text-dark); letter-spacing: -0.2vmin; line-height: 1; }
+        .date-container { display: flex; flex-direction: column; border-left: 0.3vmin solid var(--bordeaux-light); padding-left: 3vmin; }
+        .date { font-size: 3vmin; font-weight: 600; color: var(--text-dark); }
+        .greeting { font-size: 2vmin; color: var(--text-gray); letter-spacing: 0.1vmin; margin-top: 0.5vmin; }
+        
+        .weather { 
+            display: flex; align-items: center; gap: 2vmin; 
+            background: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(10px);
+            padding: 1.5vmin 3vmin; 
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.2);
+            min-width: 0;
+            flex-shrink: 1;
+        }
+        .weather-icon svg { width: 5vmin; height: 5vmin; stroke: var(--bordeaux); fill: none; stroke-width: 2; }
+        .weather-info { display: flex; flex-direction: column; min-width: 0; }
+        .weather-temp { font-size: 3vmin; font-weight: 600; color: var(--text-dark); }
+        .weather-desc { font-size: 1.8vmin; color: var(--text-gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .weather-high-low { display: flex; flex-direction: column; gap: 0.5vmin; font-size: 2vmin; color: var(--text-gray); margin-left: 2vmin; flex-shrink: 0; }
+        @media (max-width: 480px) { .weather-high-low { display: none; } }
+
+        /* GRILLE DES WIDGETS */
+        .grid-container {
+            flex: 1; display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 3vmin;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .column { display: flex; flex-direction: column; gap: 3vmin; height: 100%; min-height: 0; min-width: 0; }
+        .column:first-child > .card { flex: 1; min-height: 0; }
+        .column:nth-child(2) > .card:first-child { flex: 1; min-height: 0; }
+        .column:nth-child(2) > .cyber-card { flex: 0 0 29%; min-height: 0; }
+
+        /* CARTES */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius);
+            padding: 3vmin;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex; flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring);
+            position: relative;
+            overflow: hidden;
+        }
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px rgba(0,0,0,0.07), 0 16px 40px rgba(0,0,0,0.06);
+            }
+        }
+        .card:active { transform: scale(0.97); transition: transform 0.12s var(--apple-ease), box-shadow 0.12s var(--apple-ease); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: center; gap: 2vmin; margin-bottom: 2vmin; flex-shrink: 0; }
+        .card-title { display: flex; align-items: center; gap: 1.5vmin; min-width: 0; font-size: 2.5vmin; font-weight: 600; color: var(--text-dark); }
+        .card-title svg { width: 3vmin; height: 3vmin; fill: var(--bordeaux); }
+        .card-link { flex-shrink: 0; font-size: 1.8vmin; color: var(--text-gray); font-weight: 500; white-space: nowrap; }
+
+        /* Pronote */
+        .pronote-content { display: flex; justify-content: space-between; align-items: center; flex: 1; min-height: 0; }
+        .pronote-left { display: flex; flex-direction: column; justify-content: center; }
+        .pronote-score { font-size: 10vmin; font-weight: 700; color: var(--bordeaux); line-height: 1; }
+        .pronote-total { font-size: 3vmin; color: var(--text-gray); font-weight: 500; }
+        .pronote-label { font-size: 2vmin; color: var(--text-dark); font-weight: 500; margin-bottom: 1vmin; }
+        .progress-bar { width: 30vmin; height: 1.2vmin; background: #e0e0e0; border-radius: 0.6vmin; margin-top: 1.5vmin; }
+        .progress-fill { width: 89%; height: 100%; background: var(--bordeaux); border-radius: 0.6vmin; }
+        
+        .pronote-stats { display: flex; justify-content: space-between; gap: 2vmin; margin-top: auto; padding-top: 2vmin; border-top: 1px solid rgba(0,0,0,0.05); }
+        .stat { display: flex; flex-direction: column; gap: 0.5vmin; }
+        .stat-label { font-size: 1.8vmin; color: var(--text-gray); font-weight: 500; }
+        .stat-value { font-size: 2.5vmin; font-weight: 600; color: var(--text-dark); }
+
+        .chart-container { position: relative; width: 28vmin; height: 15vmin; flex-shrink: 0; }
+        .chart-svg { width: 100%; height: 100%; overflow: visible; }
+        .chart-tooltip { position: absolute; top: 1vmin; left: 25vmin; background: var(--bordeaux); color: white; padding: 0.5vmin 1.5vmin; border-radius: 1vmin; font-size: 1.5vmin; font-weight: 600; box-shadow: 0 1vmin 2vmin rgba(111, 29, 50, 0.3); }
+        .chart-tooltip::after { content: ''; position: absolute; bottom: -0.5vmin; left: 50%; transform: translateX(-50%); border-width: 0.6vmin 0.6vmin 0; border-style: solid; border-color: var(--bordeaux) transparent transparent transparent; }
+
+        /* EDT */
+        .schedule-list { display: flex; flex-direction: column; gap: 2.5vmin; justify-content: space-between; flex: 1; }
+        .schedule-item { display: flex; align-items: flex-start; gap: 2vmin; }
+        .schedule-time { font-size: 2.2vmin; font-weight: 600; width: 8vmin; padding-top: 0.2vmin; color: var(--text-dark); }
+        .schedule-line { width: 0.8vmin; height: 5vmin; background: var(--bordeaux); border-radius: 0.4vmin; }
+        .schedule-details { display: flex; flex-direction: column; gap: 0.5vmin; }
+        .schedule-subject { font-size: 2.2vmin; font-weight: 600; color: var(--text-dark); }
+        .schedule-room { font-size: 1.8vmin; color: var(--text-gray); }
+
+        /* News */
+        .news-content { display: flex; gap: 3vmin; align-items: center; flex: 1; min-height: 0; }
+        .news-image { width: 18vmin; height: 12vmin; border-radius: 2vmin; background: var(--bordeaux); display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+        .news-image svg { width: 70%; height: 70%; fill: rgba(255,255,255,0.2); }
+        .news-text { display: flex; flex-direction: column; gap: 1vmin; }
+        .news-title { font-size: 2.2vmin; font-weight: 600; color: var(--text-dark); line-height: 1.3; }
+        .news-desc { font-size: 1.8vmin; color: var(--text-gray); line-height: 1.4; }
+        .news-meta { display: flex; align-items: center; gap: 1vmin; font-size: 1.6vmin; color: var(--text-gray); margin-top: 0.5vmin; }
+        .news-dot { width: 1.2vmin; height: 1.2vmin; background: var(--bordeaux); border-radius: 50%; }
+        .news-briefs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vmin; margin-top: auto; padding-top: 1.5vmin; border-top: 1px solid rgba(0,0,0,0.06); }
+        .news-brief { min-width: 0; padding: 1vmin 1.5vmin; border-radius: 1vmin; background: rgba(255,255,255,0.48); }
+        .news-brief-label { display: block; margin-bottom: 0.4vmin; color: var(--bordeaux); font-size: clamp(11px, 1.4vmin, 14px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+        .news-brief-title { color: var(--text-dark); font-size: clamp(13px, 1.7vmin, 16px); font-weight: 600; line-height: 1.25; }
+
+        /* Cyber */
+        .cyber-card { background: var(--olive); color: white; border: none; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 1.5vmin; padding: 2.5vmin 3vmin; margin-top: 0; box-shadow: 0 2vmin 4vmin rgba(74, 81, 71, 0.2); }
+        .cyber-card-top { display: flex; align-items: center; justify-content: space-between; gap: 2vmin; min-width: 0; }
+        .cyber-left { display: flex; align-items: center; gap: 2vmin; }
+        .cyber-icon { width: 5vmin; height: 5vmin; flex-shrink: 0; }
+        .cyber-text h3 { font-size: 2.2vmin; font-weight: 500; margin-bottom: 0.5vmin; }
+        .cyber-text p { font-size: 1.6vmin; color: rgba(255, 255, 255, 0.88); }
+        .cyber-badge { flex-shrink: 0; background: rgba(255, 255, 255, 0.1); padding: 0.8vmin 1.5vmin; border-radius: 100px; display: flex; align-items: center; gap: 1vmin; font-size: 1.5vmin; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .cyber-badge-dot { width: 1.2vmin; height: 1.2vmin; background: #a3b899; border-radius: 50%; box-shadow: 0 0 1vmin #a3b899; }
+        .cyber-card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1vmin; padding-top: 1.2vmin; border-top: 1px solid rgba(255,255,255,0.14); }
+        .cyber-card-stat { display: flex; flex-direction: column; gap: 0.3vmin; }
+        .cyber-card-stat strong { font-size: 1.8vmin; font-weight: 600; }
+        .cyber-card-stat span { color: rgba(255,255,255,0.88); font-size: clamp(11px, 1.35vmin, 14px); }
+
+        /* Pagination dashboard masquée — une seule page */
+        .pagination { display: none; }
+
+        /* -------------------------------------------------------------------
+           BOTTOM SHEET
+        ------------------------------------------------------------------- */
+        .bottom-sheet {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh;
+            background: var(--bg-color); z-index: 100;
+            transform: translateY(100%);
+            transition: transform 0.5s var(--apple-ease);
+            display: flex; flex-direction: column;
+            border-radius: var(--sheet-radius);
+            box-shadow: 0 -1px 0 rgba(0,0,0,0.06), 0 -8px 32px rgba(0,0,0,0.08);
+            touch-action: none;
+            will-change: transform, border-radius;
+        }
+
+        .sheet-handle-container {
+            width: 100%; height: 44px;
+            display: flex; justify-content: center; align-items: center;
+            flex-shrink: 0; z-index: 105; cursor: grab;
+        }
+        .sheet-handle {
+            width: 36px; height: 4px;
+            background: rgba(80, 80, 80, 0.22);
+            border-radius: 4px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .sheet-handle-container:active .sheet-handle {
+            background: rgba(80, 80, 80, 0.45);
+            transform: scaleX(0.88);
+        }
+        .sheet-pagination { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 0 max(18px, env(safe-area-inset-bottom)); flex-shrink: 0; }
+        .sheet-page-indicator { width: 6px; height: 6px; border-radius: 6px; background: rgba(80, 80, 80, 0.2); transition: width 0.35s var(--apple-ease), background-color 0.35s ease; }
+        .sheet-page-indicator.active { width: 20px; background: var(--bordeaux); }
+
+        /* --- CARROUSEL ULTRA ROBUSTE --- */
+        .sheet-slides-wrapper {
+            flex: 1;
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .sheet-slides-track {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        
+        .sheet-slide {
+            flex: 0 0 25%;
+            width: 25%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            overflow: hidden; 
+        }
+
+        .slide-inner {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+            width: 100%;
+            padding: 2vmin clamp(24px, 8vmin, 100px);
+            box-sizing: border-box;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* CONTENU RICHE */
+        .sheet-title { font-size: clamp(26px, 6vmin, 52px); font-weight: 800; color: var(--bordeaux); margin-bottom: 1vh; letter-spacing: -0.03em; }
+        .sheet-subtitle { font-size: 3.5vmin; font-weight: 700; color: var(--text-dark); margin: 4vh 0 2vh 0; }
+        
+        .pronote-large-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4vh; border-bottom: 1px solid #ddd; padding-bottom: 3vh;}
+        .pronote-large-score { font-size: 12vmin; font-weight: 800; color: var(--bordeaux); line-height: 1; }
+        .pronote-large-score span { font-size: 4vmin; color: var(--text-gray); }
+        
+        .grades-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 2vmin; overflow: hidden; box-shadow: 0 1vmin 3vmin rgba(0,0,0,0.03); }
+        .grades-table th { background: #f9f9f9; padding: 2vmin; text-align: left; font-size: 2.2vmin; color: var(--text-gray); font-weight: 600; }
+        .grades-table td { padding: 2vmin; border-bottom: 1px solid #eee; font-size: 2.5vmin; }
+        .grades-table tr:last-child td { border-bottom: none; }
+        .note-badge { background: var(--bordeaux-light); color: var(--bordeaux); padding: 0.5vmin 1.5vmin; border-radius: 2vmin; font-weight: 700; font-size: 2.5vmin; }
+
+        .timeline { display: flex; flex-direction: column; gap: 2.5vmin; }
+        .timeline-item { display: flex; gap: 3vmin; }
+        .timeline-time { width: 12vmin; text-align: right; font-size: 2.8vmin; font-weight: 600; color: var(--text-gray); padding-top: 2vmin; }
+        .timeline-content { flex: 1; background: #fff; border-radius: 2vmin; padding: 2.5vmin; border-left: 1.5vmin solid var(--bordeaux); box-shadow: 0 1vmin 2vmin rgba(0,0,0,0.03); }
+        .timeline-content h3 { font-size: 3.2vmin; margin-bottom: 1vmin; }
+        .timeline-content p { font-size: 2.2vmin; color: var(--text-gray); }
+
+        .news-hero-img { width: 100%; height: clamp(120px, 24vh, 250px); background: linear-gradient(135deg, var(--bordeaux), #4a0f1f); border-radius: var(--radius); margin-bottom: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .news-hero-img svg { width: 25vmin; height: 25vmin; fill: rgba(255,255,255,0.1); }
+        #slide-1 .slide-inner { display: flex; flex-direction: column; gap: clamp(8px, 1.3vh, 14px); }
+        #slide-1 .sheet-title { margin-bottom: 0; }
+        .news-full-title { font-size: clamp(24px, 4.2vmin, 40px); font-weight: 800; line-height: 1.12; margin-bottom: 0; }
+        .news-meta-large { display: flex; flex-wrap: wrap; gap: 1vmin 2.5vmin; font-size: clamp(14px, 1.8vmin, 18px); color: var(--text-gray); margin-bottom: 0; border-bottom: 1px solid #ddd; padding-bottom: 1vh; }
+        .news-body { flex: 1; min-height: 0; max-width: 76ch; overflow: hidden; font-size: clamp(16px, 2.3vmin, 21px); line-height: 1.5; color: #333; }
+        .news-body p { margin-bottom: 0.8em; }
+
+        .cyber-status-large { background: #fff; border-radius: var(--radius); padding: 4vmin; display: flex; align-items: center; gap: 4vmin; box-shadow: 0 1vmin 3vmin rgba(0,0,0,0.03); margin-bottom: 4vh; flex-shrink: 0; }
+        .cyber-status-icon { width: 10vmin; height: 10vmin; background: rgba(163, 184, 153, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .cyber-status-icon svg { width: 6vmin; height: 6vmin; fill: var(--olive); }
+        .cyber-status-text h2 { font-size: 4vmin; color: var(--olive); }
+        .cyber-status-text p { font-size: 2.2vmin; color: var(--text-gray); margin-top: 0.5vh; }
+        .cyber-logs { display: flex; flex-direction: column; gap: 2vmin; }
+        .log-item { background: #fff; padding: 2vmin 3vmin; border-radius: 1.5vmin; display: flex; justify-content: space-between; font-size: 2.2vmin; border-left: 0.8vmin solid #ddd; }
+        .log-item.success { border-left-color: #a3b899; }
+        .log-item.warning { border-left-color: #e6a817; }
+        .log-item.danger { border-left-color: var(--bordeaux); }
+
+        .detail-period, .panel-caption { color: var(--text-gray); font-size: clamp(13px, 1.6vmin, 16px); font-weight: 500; }
+        .grade-dashboard { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
+        .grade-panel, .schedule-side-card, .security-panel, .news-side-card { min-width: 0; background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.8); border-radius: 1.8vmin; padding: 2vmin; box-shadow: 0 0.7vmin 2vmin rgba(0,0,0,0.035); }
+        .grade-table-panel { display: flex; flex-direction: column; min-height: 0; }
+        .grade-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 1vmin; margin-bottom: 1.2vmin; }
+        .grade-panel-heading h3, .news-side-title, .schedule-side-card h3, .security-panel h3 { color: var(--text-dark); font-size: clamp(14px, 2vmin, 20px); font-weight: 700; }
+        #slide-0 .slide-inner, #slide-2 .slide-inner, #slide-3 .slide-inner { display: flex; flex-direction: column; gap: 1.5vmin; }
+        #slide-0 .sheet-title, #slide-2 .sheet-title, #slide-3 .sheet-title { display: flex; justify-content: space-between; align-items: baseline; gap: 2vmin; margin-bottom: 0; }
+        #slide-0 .pronote-large-header { margin: 0; padding: 1.5vmin 2vmin; align-items: center; background: rgba(255,255,255,0.78); border: 1px solid rgba(255,255,255,0.8); border-radius: 1.8vmin; }
+        #slide-0 .pronote-large-score { font-size: clamp(36px, 8vmin, 74px); }
+        #slide-0 .grades-table { flex: 1; }
+        #slide-0 .grades-table th { padding: 1vmin 1.4vmin; font-size: clamp(12px, 1.55vmin, 16px); }
+        #slide-0 .grades-table td { padding: 1vmin 1.4vmin; font-size: clamp(13px, 1.7vmin, 17px); }
+        #slide-0 .note-badge { font-size: clamp(13px, 1.7vmin, 17px); }
+        #slide-0 .sheet-subtitle { margin: 0; font-size: clamp(15px, 2vmin, 20px); }
+        .grade-aside { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
+        .grade-aside .grade-panel { display: flex; flex: 1; flex-direction: column; justify-content: space-between; min-height: 0; }
+        .grade-upcoming { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 1vmin; }
+        .grade-upcoming-item { display: grid; grid-template-columns: 5.5em 1fr; gap: 1vmin; align-items: center; padding: 0.8vmin 0; border-top: 1px solid rgba(0,0,0,0.06); font-size: clamp(12px, 1.55vmin, 16px); }
+        .grade-upcoming-date { color: var(--bordeaux); font-weight: 700; }
+        .grade-comment-text { color: var(--text-gray); font-size: clamp(13px, 1.5vmin, 15px); line-height: 1.4; }
+        .grade-attendance { display: flex; justify-content: space-between; gap: 1vmin; padding-top: 1vmin; border-top: 1px solid rgba(0,0,0,0.06); color: var(--text-gray); font-size: clamp(12px, 1.3vmin, 13px); }
+        .grade-attendance strong { color: var(--olive); }
+        .grade-subject-progress { display: flex; flex-direction: column; gap: 0.8vmin; margin-top: 1vmin; }
+        .grade-progress-row { display: grid; grid-template-columns: 7em 1fr 2.5em; gap: 0.8vmin; align-items: center; font-size: clamp(13px, 1.35vmin, 14px); color: var(--text-gray); }
+        .grade-progress-track { height: 5px; background: #e9e5e2; border-radius: 5px; overflow: hidden; }
+        .grade-progress-track span { display: block; height: 100%; background: var(--bordeaux); border-radius: inherit; }
+
+        #slide-1 .slide-inner { gap: 1.5vmin; }
+        .news-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
+        .news-feature { display: flex; flex-direction: column; gap: 1.2vmin; min-width: 0; min-height: 0; }
+        .news-feature .news-hero-img { flex: 0 0 clamp(130px, 22vh, 220px); height: clamp(130px, 22vh, 220px); }
+        .news-feature .news-full-title { font-size: clamp(22px, 3.5vmin, 34px); }
+        .news-feature .news-body { max-width: none; }
+        .news-sidebar { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
+        .news-side-card { flex: 1; min-height: 0; }
+        .news-side-title { margin-bottom: 1.2vmin; }
+        .news-side-item { padding: 1vmin 0; border-top: 1px solid rgba(0,0,0,0.06); }
+        .news-side-item span { display: block; margin-bottom: 0.5vmin; color: var(--bordeaux); font-size: clamp(10px, 1.3vmin, 13px); font-weight: 700; text-transform: uppercase; }
+        .news-side-item strong { display: block; color: var(--text-dark); font-size: clamp(12px, 1.6vmin, 16px); line-height: 1.3; }
+        .news-side-item small { color: var(--text-gray); font-size: clamp(10px, 1.25vmin, 13px); }
+        .news-fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1vmin; }
+        .news-fact { padding: 1vmin; border-radius: 1vmin; background: rgba(111,29,50,0.06); }
+        .news-fact strong { display: block; color: var(--bordeaux); font-size: clamp(17px, 2.4vmin, 24px); }
+        .news-fact span { color: var(--text-gray); font-size: clamp(10px, 1.25vmin, 13px); }
+        .news-source { margin-top: 1vmin; color: var(--text-gray); font-size: clamp(10px, 1.25vmin, 13px); }
+
+        #slide-2 .sheet-subtitle { margin: 0; font-size: clamp(15px, 2.1vmin, 21px); }
+        .schedule-day-header { display: flex; justify-content: space-between; align-items: center; gap: 2vmin; }
+        .schedule-day-tag { color: var(--olive); font-size: clamp(11px, 1.5vmin, 15px); font-weight: 700; white-space: nowrap; }
+        .schedule-sheet-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
+        #slide-2 .timeline { justify-content: space-between; gap: 0.8vmin; min-height: 0; }
+        #slide-2 .timeline-item { flex: 1; align-items: stretch; min-height: 0; }
+        #slide-2 .timeline-time { display: flex; flex-direction: column; justify-content: center; width: 10vmin; min-width: 4.2em; padding: 0; font-size: clamp(12px, 1.6vmin, 16px); }
+        #slide-2 .timeline-time span { font-size: clamp(10px, 1.2vmin, 13px) !important; }
+        #slide-2 .timeline-content { display: flex; flex-direction: column; justify-content: center; padding: 1.2vmin 1.8vmin; }
+        #slide-2 .timeline-content h3 { margin: 0 0 0.5vmin; font-size: clamp(14px, 1.9vmin, 19px); }
+        #slide-2 .timeline-content h3 span { font-size: clamp(11px, 1.4vmin, 14px) !important; }
+        #slide-2 .timeline-content p { font-size: clamp(11px, 1.45vmin, 15px); line-height: 1.3; }
+        .schedule-sidebar { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
+        .schedule-side-card { display: flex; flex: 1; flex-direction: column; justify-content: space-between; min-height: 0; }
+        .schedule-side-card h3 { margin-bottom: 1vmin; }
+        .schedule-task { display: flex; align-items: flex-start; gap: 1vmin; padding: 1vmin 0; border-top: 1px solid rgba(0,0,0,0.06); color: var(--text-dark); font-size: clamp(11px, 1.5vmin, 15px); line-height: 1.35; }
+        .schedule-task time { flex: 0 0 4.5em; color: var(--bordeaux); font-weight: 700; }
+        .schedule-sidebar, .security-aside { display: flex; flex-direction: column; gap: 1.5vmin; min-height: 0; }
+        .timeline-break .timeline-content { border-left-color: var(--bordeaux-light); background: rgba(255,255,255,0.52); }
+
+        #slide-3 .sheet-title { color: var(--olive); }
+        #slide-3 .cyber-status-large { margin: 0; padding: 1.5vmin 2vmin; gap: 2vmin; }
+        #slide-3 .cyber-status-icon { width: 6vmin; height: 6vmin; }
+        #slide-3 .cyber-status-icon svg { width: 3.5vmin; height: 3.5vmin; }
+        #slide-3 .cyber-status-text h2 { font-size: clamp(17px, 2.6vmin, 26px); }
+        #slide-3 .cyber-status-text p { font-size: clamp(11px, 1.5vmin, 15px); }
+        .security-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5vmin; }
+        .security-metric { padding: 1.3vmin 1.7vmin; border-radius: 1.5vmin; background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.8); }
+        .security-metric strong { display: block; color: var(--olive); font-size: clamp(17px, 2.5vmin, 25px); }
+        .security-metric span { color: var(--text-gray); font-size: clamp(12px, 1.35vmin, 14px); }
+        .security-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.8fr); gap: 2vmin; flex: 1; min-height: 0; }
+        .security-panel { display: flex; flex-direction: column; min-height: 0; }
+        .security-panel h3 { margin-bottom: 1vmin; }
+        #slide-3 .cyber-logs { justify-content: space-between; gap: 0.8vmin; flex: 1; min-height: 0; }
+        #slide-3 .log-item { flex: 1; align-items: center; padding: 0.8vmin 1.5vmin; font-size: clamp(10px, 1.35vmin, 14px); }
+        .security-controls { display: flex; flex-direction: column; gap: 0.7vmin; }
+        .security-control { display: flex; justify-content: space-between; align-items: center; gap: 1vmin; padding: 0.8vmin 0; border-top: 1px solid rgba(0,0,0,0.06); color: var(--text-dark); font-size: clamp(11px, 1.4vmin, 14px); }
+        .security-control span:last-child { color: var(--olive); font-weight: 700; white-space: nowrap; }
+
+        @media (max-width: 760px) {
+            .grade-dashboard, .news-layout, .schedule-sheet-layout, .security-layout { grid-template-columns: minmax(0, 1fr); }
+            .grade-dashboard { grid-template-rows: minmax(0, 1fr) auto; }
+            .grade-aside, .news-sidebar, .schedule-sidebar, .security-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grade-aside .grade-panel, .news-side-card, .schedule-side-card, .security-aside .security-panel { min-height: 0; }
+            .news-layout { grid-template-rows: minmax(0, 1fr) auto; }
+            .schedule-sheet-layout { grid-template-rows: minmax(0, 1fr) auto; }
+            .security-layout { grid-template-rows: minmax(0, 1fr) auto; }
+        }
+
+        @media (max-height: 600px) and (orientation: landscape) {
+            .header { height: 18vh; }
+            .time { font-size: 9vmin; }
+            .card { padding: 2vmin; }
+            .pronote-score { font-size: 12vmin; }
+            .chart-container { width: 24vmin; height: 12vmin; }
+            .sheet-handle-container { height: 46px; min-height: 46px; gap: 5px; }
+            .slide-inner { padding: 1.5vmin 10vmin; }
+            #slide-1 .slide-inner { gap: 6px; }
+            #slide-1 .news-hero-img { height: 16vh; min-height: 72px; max-height: 100px; }
+            .news-full-title { font-size: clamp(20px, 3.5vmin, 28px); }
+            .news-body { font-size: clamp(14px, 1.8vmin, 16px); line-height: 1.35; }
+        }
+
+        @media (max-width: 420px) and (max-height: 700px) and (orientation: portrait) {
+            .sheet-handle-container { height: 42px; min-height: 42px; gap: 4px; }
+            .slide-inner { padding: 12px 24px; }
+            #slide-1 .slide-inner { gap: 6px; }
+            #slide-1 .news-hero-img { height: clamp(78px, 17vh, 100px); }
+            #slide-1 .news-hero-img svg { width: 18vmin; height: 18vmin; }
+            .news-full-title { font-size: 22px; }
+            .news-meta-large { gap: 4px 10px; padding-bottom: 6px; font-size: 13px; }
+            .news-body { font-size: 14px; line-height: 1.32; }
+        }
+
+        @media (max-width: 600px) {
+            .detail-period { display: none; }
+            .grade-dashboard { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+            .grade-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+            .grade-panel, .schedule-side-card, .security-panel, .news-side-card { padding: 8px; border-radius: 12px; }
+            #slide-0 .grades-table th:nth-child(3), #slide-0 .grades-table td:nth-child(3),
+            #slide-0 .grades-table th:nth-child(4), #slide-0 .grades-table td:nth-child(4) { display: none; }
+            .grade-upcoming-item { grid-template-columns: 1fr; gap: 2px; }
+            .grade-progress-row { grid-template-columns: 1fr 2.5em; }
+            .grade-progress-track { display: none; }
+            .news-layout { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+            .news-feature { gap: 6px; }
+            .news-feature .news-hero-img { flex-basis: 88px; height: 88px; }
+            .news-feature .news-hero-img svg { width: 64px; height: 64px; }
+            .news-feature .news-full-title { font-size: 18px; }
+            .news-meta-large { font-size: 11px; padding-bottom: 4px; }
+            .news-feature .news-body { font-size: 12px; line-height: 1.3; }
+            .news-feature .news-body p { margin-bottom: 0.35em; }
+            .news-sidebar { grid-template-columns: 1.3fr 1fr; gap: 6px; }
+            .news-side-title { font-size: 12px; }
+            .news-side-item { padding: 4px 0; }
+            .news-side-item span, .news-side-item small, .news-fact span, .news-source { font-size: 9px; }
+            .news-side-item strong { font-size: 10px; }
+            .news-sidebar { height: 98px; max-height: 98px; overflow: hidden; }
+            .news-side-card { min-width: 0; overflow: hidden; }
+            .news-side-title { margin-bottom: 3px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .news-side-item { padding: 3px 0; }
+            .news-side-item span, .news-side-item small, .news-source { display: none; }
+            .news-side-item strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+            .schedule-sheet-layout { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+            #slide-2 .timeline { gap: 3px; }
+            #slide-2 .timeline-content { padding: 4px 7px; }
+            #slide-2 .timeline-content h3 { font-size: 12px; }
+            #slide-2 .timeline-content p { font-size: 10px; }
+            .schedule-day-tag { font-size: 10px; }
+            .schedule-sidebar { height: 90px; max-height: 90px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: hidden; }
+            .schedule-side-card { overflow: hidden; }
+            .schedule-side-card .schedule-task:nth-of-type(n+3) { display: none; }
+            .schedule-task { gap: 4px; padding: 4px 0; font-size: 10px; }
+            .schedule-task time { flex-basis: 4em; }
+            .schedule-task span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+            .security-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+            .security-metric { min-width: 0; padding: 5px 3px; }
+            .security-metric strong { font-size: 11px; white-space: nowrap; }
+            .security-metric span { font-size: 8px; line-height: 1.15; }
+            .security-layout { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+            #slide-3 .cyber-status-large { padding: 8px 10px; }
+            #slide-3 .cyber-status-text h2 { font-size: 14px; }
+            #slide-3 .cyber-status-text p { font-size: 10px; }
+            #slide-3 .cyber-logs { gap: 3px; }
+            #slide-3 .log-item { padding: 4px 6px; font-size: 9px; }
+            .security-aside { height: 90px; max-height: 90px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: hidden; }
+            .security-control { align-items: flex-start; flex-direction: column; gap: 2px; padding: 4px 0; font-size: 9px; }
+            .security-controls .security-control:nth-child(n+3) { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sheet-slides-track, .sheet-page-indicator,
+            .card, .bottom-sheet, .dashboard, .sheet-handle { transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+
+    <div class="dashboard" id="mainDashboard">
+        
+        <header class="header">
+            <div class="header-left">
+                <div class="time">07:00</div>
+                <div class="date-container">
+                    <div class="date">Lundi 16 Juin</div>
+                    <div class="greeting">Bonne journée.</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="weather">
+                    <div class="weather-icon">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </div>
+                    <div class="weather-info">
+                        <div class="weather-temp">18°C</div>
+                        <div class="weather-desc">Nuageux - Rennes</div>
+                    </div>
+                    <div class="weather-high-low">
+                        <div>↑ 21°</div>
+                        <div>↓ 14°</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid-container">
+            
+            <div class="column">
+                
+                <!-- PRONOTE -->
+                <div class="card" onclick="openSheet(0)">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24"><path d="M4 10h3v12H4zM10.5 6h3v16h-3zM17 3h3v19h-3z"/></svg>
+                            Pronote
+                        </div>
+                        <span class="card-link">Voir plus →</span>
+                    </div>
+                    
+                    <div class="pronote-content">
+                        <div class="pronote-left">
+                            <div class="pronote-label">Moyenne générale</div>
+                            <div>
+                                <span class="pronote-score">17.8</span>
+                                <span class="pronote-total">/20</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress-fill"></div></div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-tooltip">17.8</div>
+                            <svg class="chart-svg" viewBox="0 0 300 150" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#6f1d32" stop-opacity="0.2"/>
+                                        <stop offset="100%" stop-color="#6f1d32" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,100 C30,100 50,80 80,80 C110,80 130,110 160,110 C190,110 210,50 240,50 C260,50 280,40 300,40 L300,150 L0,150 Z" fill="url(#chartGradient)"/>
+                                <path d="M0,100 C30,100 50,80 80,80 C110,80 130,110 160,110 C190,110 210,50 240,50 C260,50 280,40 300,40" fill="none" stroke="#6f1d32" stroke-width="3"/>
+                                <circle cx="80" cy="80" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
+                                <circle cx="160" cy="110" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
+                                <circle cx="240" cy="50" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
+                                <circle cx="290" cy="42" r="5" fill="#fff" stroke="#6f1d32" stroke-width="3"/>
+                                <line x1="240" y1="50" x2="240" y2="150" stroke="#6f1d32" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="pronote-stats">
+                        <div class="stat"><span class="stat-label">Absences</span><span class="stat-value">0</span></div>
+                        <div class="stat"><span class="stat-label">Retards</span><span class="stat-value">0</span></div>
+                        <div class="stat"><span class="stat-label">Matières</span><span class="stat-value">8</span></div>
+                        <div class="stat"><span class="stat-label">Dernière note</span><span class="stat-value">18.5</span></div>
+                    </div>
+                </div>
+
+                <!-- ACTUALITÉS -->
+                <div class="card" onclick="openSheet(1)">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24"><path d="M4 11h16v2H4zm0-4h16v2H4zm0 8h16v2H4z"/><circle cx="4" cy="11" r="2" fill="#6f1d32"/><circle cx="4" cy="7" r="2" fill="#6f1d32" opacity="0.5"/><circle cx="4" cy="15" r="2" fill="#6f1d32" opacity="0.5"/></svg>
+                            Actualités
+                        </div>
+                        <span class="card-link">Voir plus →</span>
+                    </div>
+                    
+                    <div class="news-content">
+                        <div class="news-image">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        </div>
+                        <div class="news-text">
+                            <div class="news-title">L'Union Européenne renforce sa cybersécurité</div>
+                            <div class="news-desc">Face à la montée des menaces, l'UE annonce de nouvelles mesures pour protéger ses citoyens...</div>
+                            <div class="news-meta"><div class="news-dot"></div>Il y a 2h</div>
+                        </div>
+                    </div>
+                    <div class="news-briefs">
+                        <div class="news-brief">
+                            <span class="news-brief-label">Vie du lycée</span>
+                            <div class="news-brief-title">Les ateliers numériques ouvrent leurs inscriptions</div>
+                        </div>
+                        <div class="news-brief">
+                            <span class="news-brief-label">À retenir</span>
+                            <div class="news-brief-title">Conseils de classe : calendrier du trimestre</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="column">
+                
+                <!-- EMPLOI DU TEMPS -->
+                <div class="card" onclick="openSheet(2)">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                            Emploi du temps
+                        </div>
+                        <span class="card-link">Voir l'EDT →</span>
+                    </div>
+
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <div class="schedule-time">08:00</div><div class="schedule-line"></div>
+                            <div class="schedule-details"><div class="schedule-subject">Mathématiques</div><div class="schedule-room">Salle 204</div></div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">10:00</div><div class="schedule-line" style="background: var(--olive)"></div>
+                            <div class="schedule-details"><div class="schedule-subject">Physique-Chimie</div><div class="schedule-room">Salle 112</div></div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">14:00</div><div class="schedule-line"></div>
+                            <div class="schedule-details"><div class="schedule-subject">Histoire-Géographie</div><div class="schedule-room">Salle 207</div></div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">16:00</div><div class="schedule-line" style="background: var(--olive)"></div>
+                            <div class="schedule-details"><div class="schedule-subject">Anglais LVA</div><div class="schedule-room">Salle 302</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VEILLE CYBER -->
+                <div class="card cyber-card" onclick="openSheet(3)">
+                    <div class="cyber-card-top">
+                        <div class="cyber-left">
+                            <svg class="cyber-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                            <div class="cyber-text"><h3>Veille Cyber</h3><p>Analyse terminée à 06:30</p></div>
+                        </div>
+                        <div class="cyber-badge"><div class="cyber-badge-dot"></div>Protégé</div>
+                    </div>
+                    <div class="cyber-card-stats">
+                        <div class="cyber-card-stat"><strong>3 / 3</strong><span>Appareils protégés</span></div>
+                        <div class="cyber-card-stat"><strong>12</strong><span>Menaces bloquées</span></div>
+                        <div class="cyber-card-stat"><strong>À jour</strong><span>Dernière analyse</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="pagination">
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <!-- BOTTOM SHEET -->
+    <div class="bottom-sheet" id="bottomSheet">
+        <div class="sheet-handle-container" id="sheetHandle">
+            <div class="sheet-handle"></div>
+        </div>
+
+        <div class="sheet-slides-wrapper" id="sheetWrapper">
+            <div class="sheet-slides-track" id="sheetTrack">
+                <!-- SLIDE 0 -->
+                <div class="sheet-slide" id="slide-0">
+                <div class="slide-inner">
+                    <div class="sheet-title">
+                        Bulletin scolaire
+                        <span class="detail-period">Trimestre 3 · données de démonstration</span>
+                    </div>
+                    <div class="pronote-large-header">
+                        <div>
+                            <div style="font-size: 2vmin; color: var(--text-gray); font-weight: 600; margin-bottom: 0.5vh;">MOYENNE GÉNÉRALE</div>
+                            <div class="pronote-large-score">17.8<span>/20</span></div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 2vmin; font-weight: 700; color: var(--olive);">+1.2 pts ce trimestre</div>
+                            <div style="font-size: 1.7vmin; color: var(--text-gray);">2e sur 32 élèves · objectif atteint</div>
+                        </div>
+                    </div>
+                    <div class="grade-dashboard">
+                        <section class="grade-panel grade-table-panel">
+                            <div class="grade-panel-heading">
+                                <div class="sheet-subtitle">Dernières évaluations</div>
+                                <span class="panel-caption">6 notes · moyenne 17.5</span>
+                            </div>
+                            <table class="grades-table">
+                                <thead>
+                                    <tr><th>Matière</th><th>Note</th><th>Coeff.</th><th>Date</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>Mathématiques</strong></td><td><span class="note-badge">18.5</span></td><td>5</td><td>12 juin</td></tr>
+                                    <tr><td><strong>Physique-Chimie</strong></td><td><span class="note-badge">16.0</span></td><td>4</td><td>10 juin</td></tr>
+                                    <tr><td><strong>Histoire-Géo.</strong></td><td><span class="note-badge">19.0</span></td><td>3</td><td>05 juin</td></tr>
+                                    <tr><td><strong>Anglais LVA</strong></td><td><span class="note-badge">17.0</span></td><td>3</td><td>02 juin</td></tr>
+                                    <tr><td><strong>SVT</strong></td><td><span class="note-badge">18.0</span></td><td>2</td><td>30 mai</td></tr>
+                                    <tr><td><strong>Philosophie</strong></td><td><span class="note-badge">16.5</span></td><td>2</td><td>28 mai</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                        <aside class="grade-aside">
+                            <section class="grade-panel">
+                                <div class="grade-panel-heading"><h3>Prochaines évaluations</h3></div>
+                                <div class="grade-upcoming">
+                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">18 juin</span><strong>Mathématiques · Intégrales</strong></div>
+                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">20 juin</span><strong>Anglais · Expression orale</strong></div>
+                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">24 juin</span><strong>SVT · Génétique</strong></div>
+                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">26 juin</span><strong>Philosophie · Notion de liberté</strong></div>
+                                    <div class="grade-upcoming-item"><span class="grade-upcoming-date">27 juin</span><strong>Remise du dossier de lecture</strong></div>
+                                </div>
+                            </section>
+                            <section class="grade-panel">
+                                <div class="grade-panel-heading"><h3>Points forts</h3><span class="panel-caption">Moyenne /20</span></div>
+                                <div class="grade-subject-progress">
+                                    <div class="grade-progress-row"><span>Histoire-Géo.</span><div class="grade-progress-track"><span style="width:92%"></span></div><strong>18.3</strong></div>
+                                    <div class="grade-progress-row"><span>Mathématiques</span><div class="grade-progress-track"><span style="width:89%"></span></div><strong>17.8</strong></div>
+                                    <div class="grade-progress-row"><span>Langues</span><div class="grade-progress-track"><span style="width:85%"></span></div><strong>17.1</strong></div>
+                                </div>
+                                <p class="grade-comment-text" style="margin-top: 1vmin;">Appréciation : travail régulier et participation active. Continuer les efforts en sciences.</p>
+                                <div class="grade-attendance">
+                                    <span><strong>100%</strong> assiduité</span>
+                                    <span><strong>9 / 10</strong> devoirs rendus</span>
+                                </div>
+                            </section>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+                <!-- SLIDE 1 -->
+                <div class="sheet-slide" id="slide-1">
+                <div class="slide-inner">
+                    <div class="sheet-title">
+                        Actualités
+                        <span class="detail-period">Fil de l'établissement · mis à jour à 07:00</span>
+                    </div>
+                    <div class="news-layout">
+                        <article class="news-feature">
+                            <div class="news-hero-img">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            </div>
+                            <div class="news-full-title">L'Union Européenne renforce sa cybersécurité</div>
+                            <div class="news-meta-large">
+                                <span>Par <strong>Jean Dupont</strong></span>
+                                <span>Publié à 05:12 · Lecture 4 min</span>
+                            </div>
+                            <div class="news-body">
+                                <p>L'Union européenne présente un plan commun pour mieux détecter et traiter les attaques visant les infrastructures critiques. Il prévoit des exercices partagés et un échange plus rapide des alertes entre pays.</p>
+                                <p>La cellule académique recommande aux établissements de vérifier leurs sauvegardes, leurs accès et leur procédure de signalement avant la fin du trimestre.</p>
+                            </div>
+                        </article>
+                        <aside class="news-sidebar">
+                            <section class="news-side-card">
+                                <h3 class="news-side-title">À suivre aujourd'hui</h3>
+                                <div class="news-side-item">
+                                    <span>Vie du lycée · 06:45</span>
+                                    <strong>Les ateliers numériques ouvrent leurs inscriptions</strong>
+                                    <small>12 places · CDI, mercredi</small>
+                                </div>
+                                <div class="news-side-item">
+                                    <span>Orientation · Hier</span>
+                                    <strong>Rencontre avec les anciens élèves vendredi</strong>
+                                    <small>Inscription avant le 19 juin</small>
+                                </div>
+                                <div class="news-side-item">
+                                    <span>Sciences · Hier</span>
+                                    <strong>Le club robotique présente son projet</strong>
+                                    <small>Exposition au foyer à 16:30</small>
+                                </div>
+                            </section>
+                            <section class="news-side-card">
+                                <h3 class="news-side-title">Les repères du dossier</h3>
+                                <div class="news-fact-grid">
+                                    <div class="news-fact"><strong>27</strong><span>pays concernés</span></div>
+                                    <div class="news-fact"><strong>3 axes</strong><span>prévention · partage · réponse</span></div>
+                                </div>
+                                <p class="news-source">Source de la simulation : veille numérique de l'établissement · 16 juin</p>
+                            </section>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+                <!-- SLIDE 2 -->
+                <div class="sheet-slide" id="slide-2">
+                <div class="slide-inner">
+                    <div class="sheet-title">
+                        Emploi du temps
+                        <span class="detail-period">Lundi 16 juin · semaine 25</span>
+                    </div>
+                    <div class="schedule-day-header">
+                        <div class="sheet-subtitle">Une journée bien organisée</div>
+                        <span class="schedule-day-tag">5 cours · prochain cours dans 60 min</span>
+                    </div>
+                    <div class="schedule-sheet-layout">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-time">08:00<span>10:00</span></div>
+                                <div class="timeline-content">
+                                    <h3>Mathématiques <span>(Salle 204)</span></h3>
+                                    <p>M. Dupont · Chapitre 12 : intégrales et applications</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">10:15<span>12:15</span></div>
+                                <div class="timeline-content" style="border-left-color: var(--olive);">
+                                    <h3>Physique-Chimie <span>(Salle 112)</span></h3>
+                                    <p>Mme Martin · TP dosage acido-basique · blouse obligatoire</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item timeline-break">
+                                <div class="timeline-time">12:15<span>13:30</span></div>
+                                <div class="timeline-content">
+                                    <h3>Pause déjeuner <span>(Restaurant scolaire)</span></h3>
+                                    <p>Service jusqu'à 13:15 · reprise des cours à 13:30</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">13:30<span>15:00</span></div>
+                                <div class="timeline-content" style="border-left-color: var(--olive);">
+                                    <h3>Anglais LVA <span>(Salle 302)</span></h3>
+                                    <p>Mme Clark · Préparation à l'expression orale</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">15:15<span>17:00</span></div>
+                                <div class="timeline-content">
+                                    <h3>Histoire-Géographie <span>(Salle 207)</span></h3>
+                                    <p>Mme Leclerc · Étude de documents : l'Union européenne</p>
+                                </div>
+                            </div>
+                        </div>
+                        <aside class="schedule-sidebar">
+                            <section class="schedule-side-card">
+                                <h3>À préparer</h3>
+                                <div class="schedule-task"><time>Pour demain</time><span>Exercices 4 à 8 · chapitre 12 de mathématiques</span></div>
+                                <div class="schedule-task"><time>Jeudi 20</time><span>Préparer le sujet d'expression orale en anglais</span></div>
+                                <div class="schedule-task"><time>Rappel</time><span>Blouse de laboratoire pour le TP de physique</span></div>
+                                <div class="schedule-task"><time>À rendre</time><span>Autorisation de sortie pour la visite au musée</span></div>
+                                <div class="schedule-task"><time>Mercredi</time><span>Réserver un créneau au CDI pour le dossier de lecture</span></div>
+                            </section>
+                            <section class="schedule-side-card">
+                                <h3>Repères pratiques</h3>
+                                <div class="schedule-task"><time>12:15</time><span>Déjeuner · menu affiché au restaurant scolaire</span></div>
+                                <div class="schedule-task"><time>16:00</time><span>Fin des cours · sortie côté cour principale</span></div>
+                                <div class="schedule-task"><time>CDI</time><span>Ouvert jusqu'à 17:30 · salle de travail disponible</span></div>
+                                <div class="schedule-task"><time>Réseau</time><span>Wi-Fi élèves disponible dans le bâtiment B</span></div>
+                            </section>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+                <!-- SLIDE 3 -->
+                <div class="sheet-slide" id="slide-3">
+                <div class="slide-inner">
+                    <div class="sheet-title">
+                        Centre de sécurité
+                        <span class="detail-period">Réseau de l'établissement · synchronisé à 06:30</span>
+                    </div>
+                    <div class="cyber-status-large">
+                        <div class="cyber-status-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                        </div>
+                        <div class="cyber-status-text">
+                            <h2>Protection active sur tous vos appareils</h2>
+                            <p>Aucune action requise · prochaine vérification automatique à 12:00</p>
+                        </div>
+                    </div>
+                    <div class="security-metrics">
+                        <div class="security-metric"><strong>3 / 3</strong><span>Appareils protégés</span></div>
+                        <div class="security-metric"><strong>98 / 100</strong><span>Indice de sécurité</span></div>
+                        <div class="security-metric"><strong>12</strong><span>Menaces bloquées · 7 j</span></div>
+                        <div class="security-metric"><strong>À jour</strong><span>Dernière analyse · 06:30</span></div>
+                    </div>
+                    <div class="security-layout">
+                        <section class="security-panel">
+                            <h3>Activité récente</h3>
+                            <div class="cyber-logs">
+                                <div class="log-item success"><span><strong>06:30</strong> · Signatures antivirus mises à jour</span><span style="color: #4a5147; font-weight: 700;">Effectué</span></div>
+                                <div class="log-item success"><span><strong>06:18</strong> · Analyse complète du poste terminée</span><span style="color: #4a5147; font-weight: 700;">Sain</span></div>
+                                <div class="log-item warning"><span><strong>04:12</strong> · Connexion inhabituelle bloquée</span><span style="color: #9a6b0a; font-weight: 700;">Bloqué</span></div>
+                                <div class="log-item success"><span><strong>02:48</strong> · Courriel suspect placé en quarantaine</span><span style="color: #4a5147; font-weight: 700;">Filtré</span></div>
+                                <div class="log-item success"><span><strong>Hier 22:16</strong> · Sauvegarde chiffrée vérifiée</span><span style="color: #4a5147; font-weight: 700;">Vérifié</span></div>
+                            </div>
+                        </section>
+                        <aside class="security-aside">
+                            <section class="security-panel">
+                                <h3>Protections actives</h3>
+                                <div class="security-controls">
+                                    <div class="security-control"><span>Antivirus en temps réel</span><span>Actif</span></div>
+                                    <div class="security-control"><span>Pare-feu réseau</span><span>Actif</span></div>
+                                    <div class="security-control"><span>Filtrage des courriels</span><span>Actif</span></div>
+                                    <div class="security-control"><span>Authentification renforcée</span><span>Activée</span></div>
+                                </div>
+                            </section>
+                            <section class="security-panel">
+                                <h3>Appareils surveillés</h3>
+                                <div class="security-controls">
+                                    <div class="security-control"><span>Ordinateur portable</span><span>En ligne</span></div>
+                                    <div class="security-control"><span>Tablette</span><span>En ligne</span></div>
+                                    <div class="security-control"><span>Téléphone</span><span>En ligne</span></div>
+                                </div>
+                            </section>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div class="sheet-pagination" id="sheetPagination" role="status" aria-live="polite" aria-label="Page 1 sur 4">
+            <span class="sheet-page-indicator active"></span>
+            <span class="sheet-page-indicator"></span>
+            <span class="sheet-page-indicator"></span>
+            <span class="sheet-page-indicator"></span>
+        </div>
+    </div>
+
+    <script>
+        const bottomSheet = document.getElementById('bottomSheet');
+        const sheetHandle = document.getElementById('sheetHandle');
+        const wrapper = document.getElementById('sheetWrapper');
+        const track = document.getElementById('sheetTrack');
+        const sheetPagination = document.getElementById('sheetPagination');
+        const body = document.body;
+        const mainDashboard = document.getElementById('mainDashboard');
+        
+        const totalSlides = track.children.length;
+        const carouselTransition = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'transform 0.01ms linear'
+            : 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)';
+        let currentSlideIndex = 0;
+        
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+        let sheetHeight = window.innerHeight;
+        let isSlideDragging = false;
+        let dragStartX = 0;
+        let lastDragX = 0;
+        let lastDragTime = 0;
+        let dragVelocity = 0;
+
+        // Mise à jour de sheetHeight au resize et orientation change
+        window.addEventListener('resize', () => { sheetHeight = window.innerHeight; });
+
+        function openSheet(index) {
+            currentSlideIndex = Math.max(0, Math.min(index, totalSlides - 1));
+            updateCarouselPosition(true);
+            body.classList.add('sheet-open');
+            // Part d'un border-radius pour simuler l'expansion depuis la carte
+            bottomSheet.style.transition = 'none';
+            bottomSheet.style.transform = 'translateY(100%)';
+            bottomSheet.style.borderRadius = '20px';
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    bottomSheet.style.transition = 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.52s cubic-bezier(0.22, 1, 0.36, 1)';
+                    bottomSheet.style.transform = 'translateY(0)';
+                    bottomSheet.style.borderRadius = '0px';
+                });
+            });
+        }
+
+        function updateCarouselPosition(instant = false) {
+            track.style.transition = instant ? 'none' : carouselTransition;
+            track.style.transform = `translate3d(-${currentSlideIndex * (100 / totalSlides)}%, 0, 0)`;
+            updatePagination();
+            if (instant) {
+                requestAnimationFrame(() => { track.style.transition = carouselTransition; });
+            }
+        }
+
+        function updatePagination() {
+            const indicators = sheetPagination.querySelectorAll('.sheet-page-indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlideIndex);
+            });
+            sheetPagination.setAttribute('aria-label', `Page ${currentSlideIndex + 1} sur ${totalSlides}`);
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex = Math.max(0, Math.min(currentSlideIndex + direction, totalSlides - 1));
+            updateCarouselPosition();
+        }
+
+        // Fermeture au clavier (Escape)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && body.classList.contains('sheet-open')) closeSheet();
+        });
+
+        sheetHandle.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            currentY = startY;
+            isDragging = true;
+            bottomSheet.style.transition = 'none';
+            mainDashboard.style.transition = 'none';
+        }, { passive: true });
+
+        sheetHandle.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentY = e.touches[0].clientY;
+            let deltaY = currentY - startY;
+            if (deltaY < 0) deltaY = 0;
+            bottomSheet.style.transform = `translateY(${deltaY}px)`;
+            const progress = deltaY / sheetHeight;
+            bottomSheet.style.borderRadius = `${progress * 40}px`;
+            mainDashboard.style.transform = `scale(${0.92 + (progress * 0.08)})`;
+            mainDashboard.style.filter = `blur(${Math.max(0, 15 - (progress * 15))}px)`;
+            mainDashboard.style.opacity = 0.4 + (progress * 0.6);
+        }, { passive: true });
+
+        sheetHandle.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            const deltaY = currentY - startY;
+            bottomSheet.style.transition = 'transform 0.4s var(--apple-ease), border-radius 0.4s ease';
+            mainDashboard.style.transition = 'transform 0.4s var(--apple-ease), filter 0.45s ease 0.05s, opacity 0.4s ease';
+            if (deltaY > sheetHeight * 0.2) {
+                closeSheet();
+            } else {
+                bottomSheet.style.transform = 'translateY(0)';
+                bottomSheet.style.borderRadius = '0px';
+                mainDashboard.style.transform = 'scale(0.92)';
+                mainDashboard.style.filter = 'blur(15px)';
+                mainDashboard.style.opacity = '0.4';
+            }
+        });
+
+        function closeSheet() {
+            body.classList.remove('sheet-open');
+            bottomSheet.style.transition = 'transform 0.42s var(--apple-ease), border-radius 0.42s ease';
+            bottomSheet.style.transform = 'translateY(100%)';
+            bottomSheet.style.borderRadius = '20px';
+            mainDashboard.style.transition = 'transform 0.42s var(--apple-ease), filter 0.38s ease, opacity 0.38s ease';
+            mainDashboard.style.transform = 'scale(1)';
+            mainDashboard.style.filter = 'blur(0px)';
+            mainDashboard.style.opacity = '1';
+        }
+
+        function renderDragOffset(offset) {
+            track.style.transform = `translate3d(calc(-${currentSlideIndex * (100 / totalSlides)}% + ${offset}px), 0, 0)`;
+        }
+
+        wrapper.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            isSlideDragging = true;
+            dragStartX = e.clientX;
+            lastDragX = e.clientX;
+            lastDragTime = performance.now();
+            dragVelocity = 0;
+            track.style.transition = 'none';
+            wrapper.setPointerCapture(e.pointerId);
+        });
+
+        wrapper.addEventListener('pointermove', (e) => {
+            if (!isSlideDragging) return;
+            const deltaX = e.clientX - dragStartX;
+            const now = performance.now();
+            dragVelocity = (e.clientX - lastDragX) / Math.max(now - lastDragTime, 1);
+            lastDragX = e.clientX;
+            lastDragTime = now;
+            const atFirstSlide = currentSlideIndex === 0 && deltaX > 0;
+            const atLastSlide = currentSlideIndex === totalSlides - 1 && deltaX < 0;
+            renderDragOffset(atFirstSlide || atLastSlide ? deltaX * 0.22 : deltaX);
+        });
+
+        function finishSlideDrag(e, cancelled = false) {
+            if (!isSlideDragging) return;
+            isSlideDragging = false;
+            const deltaX = e.clientX - dragStartX;
+            const threshold = Math.min(100, Math.max(48, wrapper.clientWidth * 0.14));
+            if (!cancelled && (Math.abs(deltaX) > threshold || Math.abs(dragVelocity) > 0.55)) {
+                changeSlide(deltaX < 0 || (Math.abs(deltaX) <= threshold && dragVelocity < 0) ? 1 : -1);
+                return;
+            }
+            updateCarouselPosition();
+        }
+
+        wrapper.addEventListener('pointerup', (e) => finishSlideDrag(e));
+        wrapper.addEventListener('pointercancel', (e) => finishSlideDrag(e, true));
+
+        // Scroll vertical dans les slides, swipe horizontal sur le wrapper
+        document.addEventListener('touchmove', function(e) {
+            const inSlide = e.target.closest('.slide-inner');
+            const inHandle = e.target.closest('.sheet-handle-container');
+            if (!inSlide && !inHandle) e.preventDefault();
+        }, { passive: false });
+
+    </script>
+</body>
+</html>
